@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import { useApp } from '../context/AppContext';
 import { UserRole } from '../types';
 import { UI_ARTWORK, LaurelBookCrest } from './BrandAssets';
-import { BackgroundViewToggle } from './Navigation';
 import {
   Lock,
   User,
@@ -21,7 +20,7 @@ import {
 } from 'lucide-react';
 
 export const LoginScreen: React.FC = () => {
-  const { login, isSupabaseAuthConfigured, lastAuthError, clearAuthError, backgroundView } = useApp();
+  const { login, isSupabaseAuthConfigured, lastAuthError, clearAuthError } = useApp();
 
   const [selectedOption, setSelectedOption] = useState<UserRole>('owner');
   const [username, setUsername] = useState('');
@@ -87,11 +86,6 @@ export const LoginScreen: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-[#F6F1E9] text-[#292929] flex flex-col lg:flex-row relative overflow-hidden">
-      {/* Top-Right Global Background View Toggle */}
-      <div className="fixed top-4 right-4 sm:right-6 z-40">
-        <BackgroundViewToggle />
-      </div>
-
       {/* LEFT HERO SCENE */}
       <div className="relative lg:w-[54%] flex flex-col justify-between px-6 sm:px-10 lg:px-12 pt-6 pb-8 lg:py-10 bg-gradient-to-br from-[#FBF7F0] via-[#F6EFE4] to-[#EFE5D7] overflow-hidden">
         {/* Shared scenic mountain & sunset identity backdrop */}
@@ -99,16 +93,10 @@ export const LoginScreen: React.FC = () => {
           <img
             src={UI_ARTWORK.masterBackground}
             alt=""
-            className={`w-full h-full object-cover object-left-bottom select-none transition-opacity duration-300 ${
-              backgroundView ? 'opacity-70' : 'opacity-25'
-            }`}
+            className="w-full h-full object-cover object-left-bottom select-none transition-opacity duration-300 opacity-70"
           />
           <div
-            className={`absolute inset-0 transition-opacity duration-300 ${
-              backgroundView
-                ? 'bg-gradient-to-b from-[#FBF7F0]/45 via-[#F6EFE4]/30 to-[#EFE5D7]/45'
-                : 'bg-gradient-to-b from-[#FBF7F0]/85 via-[#F6EFE4]/70 to-[#EFE5D7]/80'
-            }`}
+            className="absolute inset-0 transition-opacity duration-300 bg-gradient-to-b from-[#FBF7F0]/45 via-[#F6EFE4]/30 to-[#EFE5D7]/45"
           />
         </div>
         {/* Warm sunlit window glow */}
@@ -231,16 +219,10 @@ export const LoginScreen: React.FC = () => {
           <img
             src={UI_ARTWORK.masterBackground}
             alt=""
-            className={`w-full h-full object-cover object-[85%_center] select-none transition-opacity duration-300 ${
-              backgroundView ? 'opacity-75' : 'opacity-25'
-            }`}
+            className="w-full h-full object-cover object-[85%_center] select-none transition-opacity duration-300 opacity-75"
           />
           <div
-            className={`absolute inset-0 transition-opacity duration-300 ${
-              backgroundView
-                ? 'bg-gradient-to-b from-[#222120]/35 via-[#222120]/25 to-[#222120]/45'
-                : 'bg-gradient-to-b from-[#222120]/75 via-[#222120]/65 to-[#222120]/80'
-            }`}
+            className="absolute inset-0 transition-opacity duration-300 bg-gradient-to-b from-[#222120]/35 via-[#222120]/25 to-[#222120]/45"
           />
         </div>
         {/* Decorative warm blobs */}
@@ -255,11 +237,7 @@ export const LoginScreen: React.FC = () => {
 
         {/* Cream Login Card */}
         <div
-          className={`relative z-20 w-full max-w-[430px] rounded-[28px] p-6 sm:p-8 shadow-2xl transition-all duration-300 ${
-            backgroundView
-              ? 'bg-[#FCF9F4]/62 backdrop-blur-md border border-white/55'
-              : 'bg-[#FCF9F4] border border-[#E7DDD0]'
-          }`}
+          className="relative z-20 w-full max-w-[430px] rounded-[28px] p-6 sm:p-8 shadow-2xl transition-all duration-300 bg-[#FCF9F4]/62 backdrop-blur-md border border-white/55"
         >
           {/* Crest Header */}
           <div className="text-center space-y-2 mb-6">
