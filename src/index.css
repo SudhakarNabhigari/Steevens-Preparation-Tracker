@@ -3,8 +3,11 @@
 :root {
   font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --warm-ivory: #F3EFE6;
+  --warm-cream: #FAF8F5;
   --electric-black: #292929;
   --terracotta: #E7826D;
+  --terracotta-dark: #D66F5A;
+  --hairline: #E0DCD3;
   background-color: #F3EFE6;
   color: #292929;
 }
@@ -29,3 +32,150 @@ code, kbd, samp, pre, .font-mono {
 ::-webkit-scrollbar-thumb:hover {
   background: #A8A49C;
 }
+
+/* Sidebar dark scrollbar */
+.sidebar-scroll::-webkit-scrollbar {
+  width: 4px;
+}
+.sidebar-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.sidebar-scroll::-webkit-scrollbar-thumb {
+  background: rgba(231, 130, 109, 0.35);
+  border-radius: 4px;
+}
+
+/* ============================================================================
+   SCENIC ADAPTIVE TEXT SURFACES (BOTH MODES)
+   Provides compact, edge-hugging frosted surfaces for floating headings,
+   subtitles, dates, and labels over the full-screen mountain background.
+   ============================================================================ */
+
+.scenic-heading-surface {
+  background-color: rgba(253, 249, 244, 0.88);
+  backdrop-filter: blur(10px) saturate(1.15);
+  -webkit-backdrop-filter: blur(10px) saturate(1.15);
+  border: 1px solid rgba(229, 216, 202, 0.92);
+  border-radius: 1rem;
+  box-shadow: 0 6px 20px rgba(24, 20, 18, 0.10);
+  transition: background-color 220ms ease, border-color 220ms ease, backdrop-filter 220ms ease, box-shadow 220ms ease;
+}
+
+.scenic-pill-surface {
+  background-color: rgba(253, 249, 244, 0.88);
+  backdrop-filter: blur(8px) saturate(1.15);
+  -webkit-backdrop-filter: blur(8px) saturate(1.15);
+  border: 1px solid rgba(229, 216, 202, 0.92);
+  border-radius: 9999px;
+  box-shadow: 0 4px 14px rgba(24, 20, 18, 0.08);
+  transition: background-color 220ms ease, border-color 220ms ease, backdrop-filter 220ms ease, box-shadow 220ms ease;
+}
+
+/* ============================================================================
+   GLOBAL BACKGROUND VIEW MODE (ON = Glassmorphism & Scenic Readability)
+   OFF leaves 100% of original solid Tailwind surfaces untouched.
+   ============================================================================ */
+
+html[data-background-view="on"] main :is(.rounded-2xl, .rounded-3xl, .rounded-xl),
+html[data-background-view="on"] footer {
+  transition: background-color 220ms ease, border-color 220ms ease, backdrop-filter 220ms ease, box-shadow 220ms ease;
+}
+
+/* 1. Top-level light cards, hero banners, and panels -> Translucent Frosted Glass */
+html[data-background-view="on"]
+  main
+  :is(.rounded-2xl, .rounded-3xl, .rounded-xl):not(:is(.rounded-2xl, .rounded-3xl, .rounded-xl) *):not(button):not(a):not(input):not(select):not(textarea):not([class*="bg-[#2"]):not([class*="bg-[#1"]):not([class*="from-[#2"]):not([class*="from-[#1"]):not([class*="z-50"]):not(.bg-view-preserve):not(.scenic-heading-surface):not(.scenic-pill-surface) {
+  background-color: rgba(255, 252, 248, 0.42) !important;
+  background-image: none !important;
+  backdrop-filter: blur(10px) saturate(1.15);
+  -webkit-backdrop-filter: blur(10px) saturate(1.15);
+  border-color: rgba(255, 255, 255, 0.58) !important;
+  box-shadow: 0 8px 28px rgba(20, 16, 14, 0.10) !important;
+}
+
+/* 2. Top-level dark banners / sticky timer bars / Owner email panel -> Dark Translucent Glass */
+html[data-background-view="on"]
+  main
+  :is(.rounded-2xl, .rounded-3xl, .rounded-xl):not(:is(.rounded-2xl, .rounded-3xl, .rounded-xl) *):not(button):not(a):not([class*="z-50"]):is([class*="bg-[#292929]"], [class*="bg-[#262524]"], [class*="bg-[#23201E]"], [class*="from-[#23201E]"], [class*="from-[#1A1817]"], [class*="bg-[#1F1E1C]"], [class*="bg-[#1F1F1F]"], [class*="bg-[#1B1918]"]) {
+  background-color: rgba(24, 21, 19, 0.78) !important;
+  background-image: none !important;
+  backdrop-filter: blur(10px) saturate(1.15);
+  -webkit-backdrop-filter: blur(10px) saturate(1.15);
+  border-color: rgba(231, 130, 109, 0.42) !important;
+}
+
+/* 3. Secondary light/white top-level interactive buttons/tabs -> Subtle Glass */
+html[data-background-view="on"]
+  main
+  :is(button, a):not(:is(.rounded-2xl, .rounded-3xl, .rounded-xl) *):not([class*="text-white"]):not([class*="text-[#F3EFE6]"]):not([class*="bg-[#292929]"]):not([class*="bg-[#262524]"]):not([class*="bg-[#E7826D]"]):not([class*="bg-[#D66F5A]"]):not([class*="from-[#C85A32]"]):not([class*="from-[#E7826D]"]):not([class*="from-[#D66F5A]"]):not([class*="from-[#D5674E]"]):not([class*="from-[#F4977E]"]):not([class*="bg-[#16A34A]"]):not([class*="bg-emerald-600"]):not([class*="bg-[#DC2626]"]):not([class*="bg-rose-600"]):not([class*="bg-[#0284C7]"]):is([class*="bg-white"], [class*="bg-[#FAF8F5]"], [class*="bg-[#FDF0EB]"], [class*="bg-stone-"]) {
+  background-color: rgba(255, 252, 248, 0.56) !important;
+  background-image: none !important;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-color: rgba(255, 255, 255, 0.65) !important;
+}
+
+/* 4. Nested wrappers, inner cards, task rows, badges, chips, table headers/cells, and text boxes inside cards -> Transparent */
+html[data-background-view="on"]
+  main
+  :is(.rounded-2xl, .rounded-3xl, .rounded-xl)
+  *:not(input):not(select):not(textarea):not(option):not(canvas):not(svg):not(svg *):not(.bg-view-preserve):not(.bg-view-preserve *):not(.scenic-heading-surface):not(.scenic-pill-surface):not([class*="z-50"]):not([class*="z-50"] *):not(button[class*="text-white"]):not(button[class*="text-[#F3EFE6]"]):not(button[class*="bg-[#292929]"]):not(button[class*="bg-[#262524]"]):not(button[class*="bg-[#E7826D]"]):not(button[class*="bg-[#D66F5A]"]):not(button[class*="from-[#C85A32]"]):not(button[class*="from-[#E7826D]"]):not(button[class*="from-[#D66F5A]"]):not(button[class*="from-[#D5674E]"]):not(button[class*="from-[#F4977E]"]):not(button[class*="bg-[#16A34A]"]):not(button[class*="bg-emerald-600"]):not(button[class*="bg-[#DC2626]"]):not(button[class*="bg-rose-600"]):not(button[class*="bg-[#0284C7]"]):not(a[class*="text-white"]):not(a[class*="text-[#F3EFE6]"]):not(a[class*="bg-[#292929]"]):not(a[class*="bg-[#262524]"]):not(a[class*="bg-[#E7826D]"]):not(a[class*="bg-[#D66F5A]"]):not(a[class*="from-[#C85A32]"]):not(a[class*="from-[#E7826D]"]):not(a[class*="from-[#D66F5A]"]):not(a[class*="from-[#D5674E]"]):not(a[class*="from-[#F4977E]"]):not(a[class*="bg-[#16A34A]"]):not(a[class*="bg-emerald-600"]):not(a[class*="bg-[#DC2626]"]):not(a[class*="bg-rose-600"]):not(a[class*="bg-[#0284C7]"]):not([class*="group-hover:block"]):not([class*="pointer-events-none"][class*="bg-[#292929]"]):not(.h-3):not(.h-2\.5):not(.h-2):not(.h-1\.5):not(.h-1):not(.h-full[style*="width"]):not(.w-2[style*="height"]):not(.w-1\.5):not(.w-2\.5):not(.w-3) {
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+/* 5. Standalone inline text, badges, captions, labels, and non-card wrappers directly in main -> Transparent */
+html[data-background-view="on"]
+  main
+  :is(span, p, h1, h2, h3, h4, h5, h6, label, small, strong, em, code, pre, td, th, li, div:not(.rounded-2xl):not(.rounded-3xl):not(.rounded-xl)):not(button):not(a):not(input):not(select):not(textarea):not([class*="text-white"]):not([class*="text-[#F3EFE6]"]):not(.bg-view-preserve):not(.bg-view-preserve *):not(.scenic-heading-surface):not(.scenic-pill-surface):not([class*="z-50"]):not([class*="z-50"] *):not([class*="group-hover:block"]):not([class*="bg-[#292929]"]):not([class*="bg-[#262524]"]):not([class*="bg-[#E7826D]"]):not([class*="bg-[#D66F5A]"]):not([class*="bg-[#16A34A]"]):not([class*="bg-[#DC2626]"]):not([class*="bg-emerald-600"]):not([class*="bg-rose-600"]):not([class*="bg-[#0284C7]"]):not(.h-3):not(.h-2\.5):not(.h-2):not(.h-1\.5):not(.h-1):not(.h-full[style*="width"]):not(.w-2[style*="height"]):not(.w-1\.5):not(.w-2\.5):not(.w-3):is([class*="bg-white"], [class*="bg-[#FAF8F5]"], [class*="bg-[#FDF0EB]"], [class*="bg-[#FDF9F5]"], [class*="bg-[#FDF5EE]"], [class*="bg-[#FDF4EE]"], [class*="bg-[#F4FBF6]"], [class*="bg-[#F2FBF4]"], [class*="bg-[#FFF9F2]"], [class*="bg-[#FFF9F0]"], [class*="bg-[#FFF8EF]"], [class*="bg-[#FFF7ED]"], [class*="bg-[#FFF5F5]"], [class*="bg-[#FFF4F4]"], [class*="bg-[#FFFDF5]"], [class*="bg-[#FFFBF7]"], [class*="bg-[#FAF6F1]"], [class*="bg-[#F6F3FC]"], [class*="bg-[#F5F1EA]"], [class*="bg-[#F4EFE7]"], [class*="bg-[#F3EFE6]"], [class*="bg-[#EFEAE2]"], [class*="bg-[#EFEBE0]"], [class*="bg-[#EDE8E0]"], [class*="bg-[#EAE5DC]"], [class*="bg-[#DCFCE7]"], [class*="bg-[#FEE2E2]"], [class*="bg-[#FEF3C7]"], [class*="bg-[#FFEDD5]"], [class*="bg-[#EFF6FF]"], [class*="bg-[#FDE68A]"], [class*="bg-stone-"], [class*="bg-rose-50"], [class*="bg-rose-100"], [class*="bg-emerald-50"], [class*="bg-emerald-100"], [class*="bg-amber-50"], [class*="bg-sky-50"], [class*="bg-blue-50"], [class*="bg-purple-50"]) {
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+/* 5b. Keep adaptive scenic floating heading & pill surfaces readable in Background View ON mode */
+html[data-background-view="on"] main .scenic-heading-surface {
+  background-color: rgba(255, 252, 248, 0.58) !important;
+  backdrop-filter: blur(12px) saturate(1.18);
+  -webkit-backdrop-filter: blur(12px) saturate(1.18);
+  border-color: rgba(255, 255, 255, 0.68) !important;
+  box-shadow: 0 8px 24px rgba(20, 16, 14, 0.12) !important;
+}
+
+html[data-background-view="on"] main .scenic-pill-surface {
+  background-color: rgba(255, 252, 248, 0.58) !important;
+  backdrop-filter: blur(10px) saturate(1.18);
+  -webkit-backdrop-filter: blur(10px) saturate(1.18);
+  border-color: rgba(255, 255, 255, 0.68) !important;
+  box-shadow: 0 4px 14px rgba(20, 16, 14, 0.10) !important;
+}
+
+/* 6. Preserve functional form inputs/selects/textareas cleanly */
+html[data-background-view="on"] main :is(input, select, textarea):not([type="checkbox"]):not([type="radio"]) {
+  background-color: rgba(255, 255, 255, 0.88) !important;
+  color: #1A1816 !important;
+  border-color: rgba(41, 41, 41, 0.25) !important;
+}
+
+/* 7. Preserve crisp high-contrast text legibility over mountain scenery */
+html[data-background-view="on"] main :is(.text-\[\#78716C\], .text-\[\#736E65\], .text-\[\#6B655E\], .text-\[\#8E8980\], .text-\[\#9B968D\], .text-\[\#A8A29E\], .text-\[\#5A5650\], .text-\[\#57534E\], .text-stone-500, .text-stone-600):not([class*="bg-[#2"] *):not([class*="bg-[#1"] *):not([class*="from-[#1"] *):not([class*="from-[#2"] *) {
+  color: #24211E !important;
+}
+
+html[data-background-view="on"] main :is(.text-\[\#D66F5A\], .text-\[\#E7826D\]):not(button *):not(button):not([class*="bg-[#2"] *):not([class*="bg-[#1"] *):not([class*="from-[#1"] *):not([class*="from-[#2"] *) {
+  color: #B44932 !important;
+}
+
+html[data-background-view="on"] main :is(h1, h2, h3, h4, p, span, label, td, th, li):not(button *):not(button):not(a[class*="bg-[#"] *):not(a[class*="bg-[#"]):not([class*="bg-[#2"] *):not([class*="bg-[#2"]):not([class*="bg-[#1"] *):not([class*="bg-[#1"]):not([class*="from-[#1"] *):not([class*="from-[#2"] *):not([class*="text-white"]) {
+  text-shadow: 0 1px 2px rgba(255, 252, 248, 0.72);
+}
+
+/* 8. Footer -> Translucent Glass matching main surfaces */
+html[data-background-view="on"] footer {
+  background-color: rgba(255, 252, 248, 0.44) !important;
+  backdrop-filter: blur(10px) saturate(1.15);
+  -webkit-backdrop-filter: blur(10px) saturate(1.15);
+  border-color: rgba(255, 255, 255, 0.55) !important;
+  color: #1A1816 !important;
+}
+
+

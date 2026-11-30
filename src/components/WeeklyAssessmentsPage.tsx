@@ -31,9 +31,14 @@ import {
   BookOpen,
   RotateCcw,
   Save,
-  ShieldCheck
+  ShieldCheck,
+  Calendar,
+  BarChart3,
+  Target,
+  History
 } from 'lucide-react';
 import confetti from 'canvas-confetti';
+import { EditorialHeroBanner } from './BrandAssets';
 
 const EMPTY_REVIEW_NOTES: WeeklyReviewNotes = {
   strengths: '',
@@ -73,7 +78,7 @@ export const WeeklyAssessmentsPage: React.FC = () => {
   const [isExamActive, setIsExamActive] = useState<boolean>(false);
   const [examRemainingSeconds, setExamRemainingSeconds] = useState<number>(180 * 60);
   const [userAnswers, setUserAnswers] = useState<Record<string, string | number>>({});
-  const [activeTab, setActiveTab] = useState<'assessment' | 'leetcode' | 'review'>('assessment');
+  const [activeTab, setActiveTab] = useState<'assessment' | 'leetcode' | 'review' | 'history'>('assessment');
   const [reviewNotesDraft, setReviewNotesDraft] = useState<WeeklyReviewNotes>(EMPTY_REVIEW_NOTES);
   const [reviewSaveSuccess, setReviewSaveSuccess] = useState<boolean>(false);
   const [lcNotesDrafts, setLcNotesDrafts] = useState<Record<string, string>>({});
@@ -338,8 +343,19 @@ export const WeeklyAssessmentsPage: React.FC = () => {
     [unlockedAssessment]
   );
 
+  const targetProgressPct = Math.round((dashboardSummary.passedCount / 26) * 100);
+  const unlockedPct = Math.round((dashboardSummary.unlockedCount / 26) * 100);
+
+  const submittedAssessmentsList = useMemo(
+    () =>
+      (Object.values(state.assessmentSubmissions || {}) as AssessmentSubmission[]).sort(
+        (a, b) => a.weekNumber - b.weekNumber
+      ),
+    [state.assessmentSubmissions]
+  );
+
   return (
-    <div className="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 py-5 sm:py-6 space-y-5">
       {/* Saturday Assessment Callout */}
       {isSaturdayToday && (
         <div className="p-4 sm:p-5 rounded-2xl bg-[#292929] text-white border border-[#292929] shadow-md flex items-center justify-between gap-4">
@@ -350,7 +366,7 @@ export const WeeklyAssessmentsPage: React.FC = () => {
                 TODAY IS YOUR WEEKLY ASSESSMENT DAY!
               </h2>
               <p className="text-xs text-[#E0DCD3]">
-                Saturday 3-hour checkpoint exam + 5 LeetCode DSA problems covering Python, ML, GenAI, RAG, Azure & C++ DSA.
+                Saturday 3-hour checkpoint exam + 5 LeetCode DSA problems covering Python, ML, GenAI, RAG, Azure &amp; C++ DSA.
               </p>
             </div>
           </div>
@@ -360,27 +376,70 @@ export const WeeklyAssessmentsPage: React.FC = () => {
         </div>
       )}
 
-      {/* Header + Week Selector */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-[#E0DCD3]">
-        <div>
-          <h1 className="text-2xl sm:text-3xl font-bold text-[#292929] tracking-tight">
-            26-WEEK WEEKLY ASSESSMENTS
-          </h1>
-          <p className="text-xs sm:text-sm text-[#78716C] mt-1">
-            23 Nov 2026 – 21 May 2027 · Strict 00:00 IST date lock · 100 Pts/Week + 130 Verified LeetCode Problems.
-          </p>
+      {/* Hero Banner matching Screenshot 8 */}
+      <EditorialHeroBanner
+        titlePrefix="Assessments"
+        subtitle="Evaluate your preparation, track performance, and identify areas to improve."
+        icon={<CheckSquare className="w-6 h-6" />}
+        artwork="trophy"
+      />
+
+      {/* Primary Pill Navigation + Select Week Dropdown */}
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            onClick={() => {
+              if (!isExamActive) setActiveTab('assessment');
+            }}
+            className={`px-4 py-2 rounded-xl text-xs font-bold cursor-pointer transition-all flex items-center gap-2 ${
+              activeTab === 'assessment' || activeTab === 'review'
+                ? 'bg-gradient-to-r from-[#C85A32] to-[#E07553] text-white shadow-sm'
+                : 'bg-white text-[#292929] border border-[#E0DCD3] hover:bg-[#FAF8F5]'
+            }`}
+          >
+            <Calendar className="w-3.5 h-3.5" />
+            <span>26-Week Assessments</span>
+          </button>
+
+          <button
+            onClick={() => {
+              if (!isExamActive) setActiveTab('leetcode');
+            }}
+            className={`px-4 py-2 rounded-xl text-xs font-bold cursor-pointer transition-all flex items-center gap-2 ${
+              activeTab === 'leetcode'
+                ? 'bg-gradient-to-r from-[#C85A32] to-[#E07553] text-white shadow-sm'
+                : 'bg-white text-[#292929] border border-[#E0DCD3] hover:bg-[#FAF8F5]'
+            }`}
+          >
+            <Code2 className="w-3.5 h-3.5 text-[#D66F5A]" />
+            <span>LeetCode Practice</span>
+          </button>
+
+          <button
+            onClick={() => {
+              if (!isExamActive) setActiveTab('history');
+            }}
+            className={`px-4 py-2 rounded-xl text-xs font-bold cursor-pointer transition-all flex items-center gap-2 ${
+              activeTab === 'history'
+                ? 'bg-gradient-to-r from-[#C85A32] to-[#E07553] text-white shadow-sm'
+                : 'bg-white text-[#292929] border border-[#E0DCD3] hover:bg-[#FAF8F5]'
+            }`}
+          >
+            <History className="w-3.5 h-3.5 text-[#D66F5A]" />
+            <span>Assessment History</span>
+          </button>
         </div>
 
         <div className="flex items-center gap-2 shrink-0">
-          <span className="text-xs text-[#78716C] font-semibold">Select Week:</span>
+          <span className="scenic-pill-surface px-3 py-1.5 text-xs text-[#292929] font-semibold">Select Week:</span>
           <select
             value={selectedWeek}
             onChange={e => {
               const wk = Number(e.target.value);
               setSelectedWeek(wk);
-              if (activeTab === 'review') setActiveTab('assessment');
+              if (activeTab === 'review' || activeTab === 'history') setActiveTab('assessment');
             }}
-            className="px-3 py-2 bg-white border border-[#E0DCD3] rounded-xl text-xs sm:text-sm text-[#292929] focus:outline-none focus:border-[#E7826D] cursor-pointer shadow-sm"
+            className="px-3.5 py-2 bg-white border border-[#E0DCD3] rounded-xl text-xs text-[#292929] font-medium focus:outline-none focus:border-[#E7826D] cursor-pointer shadow-xs"
           >
             {allMetadata.map(meta => {
               const wkUnlocked = getAssessmentLockStatus(meta.weekNumber, nowTimestamp, scheduleStart).isUnlocked;
@@ -400,127 +459,240 @@ export const WeeklyAssessmentsPage: React.FC = () => {
         </div>
       </div>
 
-      {/* Top 4 KPI Cards */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-        <div className="bg-white border border-[#E0DCD3] rounded-xl p-3.5 shadow-sm">
-          <span className="text-[11px] font-semibold text-[#78716C] block mb-1">Weeks Unlocked</span>
-          <span className="text-xl font-bold font-mono text-[#292929] tabular-nums">
-            {dashboardSummary.unlockedCount} / 26
-          </span>
-          <span className="text-[10px] text-[#A8A29E] block mt-0.5">00:00 IST real clock</span>
-        </div>
-
-        <div className="bg-white border border-[#E0DCD3] rounded-xl p-3.5 shadow-sm">
-          <span className="text-[11px] font-semibold text-[#78716C] block mb-1">Exams Passed</span>
-          <span className="text-xl font-bold font-mono text-[#16A34A] tabular-nums">
-            {dashboardSummary.passedCount} / 26
-          </span>
-          <span className="text-[10px] text-[#A8A29E] block mt-0.5">70% pass threshold</span>
-        </div>
-
-        <div className="bg-white border border-[#E0DCD3] rounded-xl p-3.5 shadow-sm">
-          <span className="text-[11px] font-semibold text-[#78716C] block mb-1">Average Score</span>
-          <span className="text-xl font-bold font-mono text-[#E7826D] tabular-nums">
-            {dashboardSummary.avgPct !== null ? `${dashboardSummary.avgPct}%` : '--'}
-          </span>
-          <span className="text-[10px] text-[#A8A29E] block mt-0.5">
-            {dashboardSummary.submittedCount} submitted
-          </span>
-        </div>
-
-        <div className="bg-white border border-[#E0DCD3] rounded-xl p-3.5 shadow-sm">
-          <span className="text-[11px] font-semibold text-[#78716C] block mb-1">LeetCode Solved</span>
-          <span className="text-xl font-bold font-mono text-[#292929] tabular-nums">
-            {dashboardSummary.solvedLeetCodeCount} / 130
-          </span>
-          <span className="text-[10px] text-[#A8A29E] block mt-0.5">User-confirmed tracking</span>
-        </div>
-      </div>
-
-      {/* All 26 Weeks Interactive Checkpoint Strip */}
-      <div className="bg-white border border-[#E0DCD3] rounded-2xl p-4 shadow-sm space-y-3">
-        <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-          <span className="font-bold text-[#292929] uppercase tracking-wider">
-            26-Week Assessment Checkpoint Grid (Click Any Week)
-          </span>
-          <div className="flex flex-wrap items-center gap-3 text-[11px] text-[#78716C]">
-            <span className="flex items-center gap-1">
-              <Lock className="w-3 h-3 text-[#A8A29E]" /> Locked (IST)
+      {/* Top 5 KPI Cards matching Screenshot 8 */}
+      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+        <div className="bg-white border border-[#E0DCD3] rounded-2xl p-3.5 shadow-xs flex items-center gap-3">
+          <div className="w-9 h-9 rounded-full bg-[#FDF0EB] text-[#D66F5A] flex items-center justify-center shrink-0">
+            <Calendar className="w-4 h-4" />
+          </div>
+          <div className="min-w-0">
+            <span className="text-[11px] font-semibold text-[#78716C] block">Weeks Unlocked</span>
+            <span className="text-lg font-extrabold font-mono text-[#292929] tabular-nums block leading-tight">
+              {dashboardSummary.unlockedCount} / 26
             </span>
-            <span className="flex items-center gap-1">
-              <Unlock className="w-3 h-3 text-[#E7826D]" /> Unlocked
+            <span className="text-[10px] text-[#A8A29E] block">{unlockedPct}% of total weeks</span>
+          </div>
+        </div>
+
+        <div className="bg-[#F4FBF6] border border-[#BBF7D0] rounded-2xl p-3.5 shadow-xs flex items-center gap-3">
+          <div className="w-9 h-9 rounded-full bg-[#DCFCE7] text-[#16A34A] flex items-center justify-center shrink-0">
+            <CheckCircle2 className="w-4 h-4" />
+          </div>
+          <div className="min-w-0">
+            <span className="text-[11px] font-semibold text-[#15803D] block">Exams Passed</span>
+            <span className="text-lg font-extrabold font-mono text-[#292929] tabular-nums block leading-tight">
+              {dashboardSummary.passedCount} / 26
             </span>
-            <span className="flex items-center gap-1 text-[#16A34A] font-semibold">
-              <CheckCircle2 className="w-3 h-3" /> Passed
+            <span className="text-[10px] text-[#4E7A5B] block">70% pass threshold</span>
+          </div>
+        </div>
+
+        <div className="bg-white border border-[#E0DCD3] rounded-2xl p-3.5 shadow-xs flex items-center gap-3">
+          <div className="w-9 h-9 rounded-full bg-[#EFF6FF] text-[#2563EB] flex items-center justify-center shrink-0">
+            <BarChart3 className="w-4 h-4" />
+          </div>
+          <div className="min-w-0">
+            <span className="text-[11px] font-semibold text-[#78716C] block">Average Score</span>
+            <span className="text-lg font-extrabold font-mono text-[#292929] tabular-nums block leading-tight">
+              {dashboardSummary.avgPct !== null ? `${dashboardSummary.avgPct}%` : '—'}
+            </span>
+            <span className="text-[10px] text-[#A8A29E] block">
+              {dashboardSummary.submittedCount > 0 ? `${dashboardSummary.submittedCount} submitted` : 'Not attempted yet'}
             </span>
           </div>
         </div>
 
-        <div className="grid grid-cols-6 sm:grid-cols-13 gap-1.5">
-          {allMetadata.map(meta => {
-            const wk = meta.weekNumber;
-            const wkUnlocked = getAssessmentLockStatus(wk, nowTimestamp, scheduleStart).isUnlocked;
-            const sub = wkUnlocked ? state.assessmentSubmissions[wk] : undefined;
-            const hasDraft = wkUnlocked && state.activeAssessmentAttempt?.weekNumber === wk;
-            const isSelected = selectedWeek === wk;
+        <div className="bg-white border border-[#E0DCD3] rounded-2xl p-3.5 shadow-xs flex items-center gap-3">
+          <div className="w-9 h-9 rounded-full bg-[#FEF3C7] text-[#D97706] flex items-center justify-center shrink-0">
+            <Code2 className="w-4 h-4" />
+          </div>
+          <div className="min-w-0">
+            <span className="text-[11px] font-semibold text-[#78716C] block">LeetCode Solved</span>
+            <span className="text-lg font-extrabold font-mono text-[#292929] tabular-nums block leading-tight">
+              {dashboardSummary.solvedLeetCodeCount} / 130
+            </span>
+            <span className="text-[10px] text-[#A8A29E] block">User-confirmed tracking</span>
+          </div>
+        </div>
 
-            let styleClass =
-              'bg-[#FAF8F5] text-[#A8A29E] border-[#E0DCD3] hover:border-[#292929]';
-            if (wkUnlocked) {
-              if (sub?.passed) {
-                styleClass = 'bg-emerald-50 text-emerald-700 border-emerald-300 font-bold';
-              } else if (sub && !sub.passed) {
-                styleClass = 'bg-rose-50 text-rose-700 border-rose-300 font-bold';
-              } else if (hasDraft) {
-                styleClass = 'bg-amber-50 text-amber-800 border-amber-300 font-bold';
-              } else {
-                styleClass = 'bg-white text-[#292929] border-[#E7826D]/60 font-semibold';
-              }
-            }
-
-            return (
-              <button
-                key={wk}
-                onClick={() => {
-                  setSelectedWeek(wk);
-                  if (activeTab === 'review') setActiveTab('assessment');
-                }}
-                title={`Week ${wk} (${meta.scheduledDate}) — ${
-                  wkUnlocked ? (sub ? `${sub.percentage}%` : 'Unlocked') : `Locked until ${meta.scheduledDate} 00:00 IST`
-                }`}
-                className={`p-1.5 rounded-lg border text-center transition-all cursor-pointer flex flex-col items-center justify-center ${styleClass} ${
-                  isSelected ? 'ring-2 ring-[#E7826D] ring-offset-1' : ''
-                }`}
-              >
-                <div className="flex items-center gap-0.5 text-[11px] font-mono">
-                  {!wkUnlocked && <Lock className="w-2.5 h-2.5 shrink-0" />}
-                  <span>W{wk}</span>
-                </div>
-                <span className="text-[9px] font-mono opacity-80 truncate max-w-full">
-                  {wk === 26 ? '21 May' : meta.scheduledDate.slice(0, 6)}
-                </span>
-              </button>
-            );
-          })}
+        <div className="bg-white border border-[#E0DCD3] rounded-2xl p-3.5 shadow-xs flex items-center gap-3 col-span-2 sm:col-span-1">
+          <div className="w-9 h-9 rounded-full bg-[#FDF0EB] text-[#D66F5A] flex items-center justify-center shrink-0">
+            <Target className="w-4 h-4" />
+          </div>
+          <div className="min-w-0 flex-1">
+            <span className="text-[11px] font-semibold text-[#78716C] block">Target Progress</span>
+            <span className="text-lg font-extrabold font-mono text-[#292929] tabular-nums block leading-tight">
+              {targetProgressPct}%
+            </span>
+            <div className="flex items-center gap-2 mt-0.5">
+              <span className="text-[10px] text-[#A8A29E] shrink-0">Across 26 weeks</span>
+              <div className="h-1.5 flex-1 bg-[#EDE8E0] rounded-full overflow-hidden">
+                <div
+                  className="h-full bg-[#D66F5A] rounded-full transition-all"
+                  style={{ width: `${targetProgressPct}%` }}
+                />
+              </div>
+            </div>
+          </div>
         </div>
       </div>
 
-      {/* Top-Level Assessment Section Tabs (Always Accessible: Overview | LeetCode Practice | Review) */}
-      {!isExamActive && (
-        <div className="flex flex-wrap items-center gap-2 border-b border-[#E0DCD3] pb-3">
+      {/* Assessment History View (Top Tab 3) */}
+      {!isExamActive && activeTab === 'history' && (
+        <div className="bg-white border border-[#E0DCD3] rounded-2xl p-6 shadow-sm space-y-4">
+          <div className="flex items-center justify-between border-b border-[#E0DCD3] pb-3">
+            <div>
+              <h2 className="text-base font-bold text-[#292929]">Assessment Submission History</h2>
+              <p className="text-xs text-[#78716C]">
+                All submitted weekly checkpoints, authentic MCQ + rubric scores, and direct rubric review links.
+              </p>
+            </div>
+            <span className="px-3 py-1 rounded-full bg-[#FAF8F5] border border-[#E0DCD3] text-xs font-mono font-bold text-[#292929]">
+              {submittedAssessmentsList.length} / 26 Submitted
+            </span>
+          </div>
+
+          {submittedAssessmentsList.length === 0 ? (
+            <div className="py-10 text-center space-y-2">
+              <Award className="w-8 h-8 text-[#D66F5A] mx-auto opacity-70" />
+              <p className="text-sm font-bold text-[#292929]">No assessments submitted yet</p>
+              <p className="text-xs text-[#78716C]">
+                Unlocked Saturday assessments can be attempted from the 26-Week Assessments tab.
+              </p>
+            </div>
+          ) : (
+            <div className="space-y-3">
+              {submittedAssessmentsList.map(sub => (
+                <div
+                  key={sub.weekNumber}
+                  className="p-4 rounded-xl bg-[#FAF8F5] border border-[#E0DCD3] flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                >
+                  <div className="space-y-1">
+                    <div className="flex items-center gap-2">
+                      <span className="px-2 py-0.5 rounded bg-white border border-[#E0DCD3] text-xs font-mono font-bold text-[#D66F5A]">
+                        Week {sub.weekNumber}
+                      </span>
+                      <span
+                        className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
+                          sub.passed
+                            ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+                            : 'bg-rose-50 text-rose-700 border border-rose-200'
+                        }`}
+                      >
+                        {sub.passed ? 'PASSED' : 'NEEDS REVISION'}
+                      </span>
+                    </div>
+                    <p className="text-xs text-[#78716C]">
+                      Submitted {new Date(sub.submittedAt).toLocaleString()} · Score: {sub.score}/{sub.maxScore} ({sub.percentage}%)
+                    </p>
+                  </div>
+
+                  <button
+                    onClick={() => {
+                      setSelectedWeek(sub.weekNumber);
+                      setActiveTab('review');
+                    }}
+                    className="px-3.5 py-2 rounded-xl bg-[#292929] hover:bg-[#3F3F3F] text-white text-xs font-bold cursor-pointer self-start sm:self-auto"
+                  >
+                    Open Rubric Review
+                  </button>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* All 26 Weeks Interactive Checkpoint Strip */}
+      {activeTab !== 'history' && (
+        <div className="bg-white border border-[#E0DCD3] rounded-2xl p-4 shadow-sm space-y-3">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div className="flex items-center gap-2">
+              <Calendar className="w-4 h-4 text-[#D66F5A]" />
+              <span className="font-extrabold text-[#292929] uppercase tracking-wider">
+                26-Week Assessment Checkpoint Grid (Click Any Week)
+              </span>
+            </div>
+            <div className="flex flex-wrap items-center gap-3 text-[11px] text-[#78716C]">
+              <span className="flex items-center gap-1">
+                <Lock className="w-3 h-3 text-[#78716C]" /> Locked ({26 - dashboardSummary.unlockedCount})
+              </span>
+              <span className="flex items-center gap-1">
+                <Unlock className="w-3 h-3 text-[#16A34A]" /> Unlocked ({dashboardSummary.unlockedCount})
+              </span>
+              <span className="flex items-center gap-1 text-[#16A34A] font-semibold">
+                <CheckCircle2 className="w-3 h-3" /> Passed ({dashboardSummary.passedCount})
+              </span>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-6 sm:grid-cols-13 gap-1.5">
+            {allMetadata.map(meta => {
+              const wk = meta.weekNumber;
+              const wkUnlocked = getAssessmentLockStatus(wk, nowTimestamp, scheduleStart).isUnlocked;
+              const sub = wkUnlocked ? state.assessmentSubmissions[wk] : undefined;
+              const hasDraft = wkUnlocked && state.activeAssessmentAttempt?.weekNumber === wk;
+              const isSelected = selectedWeek === wk;
+
+              let styleClass =
+                'bg-[#FAF8F5] text-[#5A5650] border-[#E0DCD3] hover:border-[#292929]';
+              if (wkUnlocked) {
+                if (sub?.passed) {
+                  styleClass = 'bg-emerald-50 text-emerald-700 border-emerald-300 font-bold';
+                } else if (sub && !sub.passed) {
+                  styleClass = 'bg-rose-50 text-rose-700 border-rose-300 font-bold';
+                } else if (hasDraft) {
+                  styleClass = 'bg-amber-50 text-amber-800 border-amber-300 font-bold';
+                } else {
+                  styleClass = 'bg-white text-[#292929] border-[#E7826D]/60 font-semibold';
+                }
+              }
+
+              return (
+                <button
+                  key={wk}
+                  onClick={() => {
+                    setSelectedWeek(wk);
+                    if (activeTab === 'review') setActiveTab('assessment');
+                  }}
+                  title={`Week ${wk} (${meta.scheduledDate}) — ${
+                    wkUnlocked ? (sub ? `${sub.percentage}%` : 'Unlocked') : `Locked until ${meta.scheduledDate} 00:00 IST`
+                  }`}
+                  className={`p-1.5 rounded-xl border text-center transition-all cursor-pointer flex flex-col items-center justify-center ${styleClass} ${
+                    isSelected ? 'ring-2 ring-[#D66F5A] border-[#D66F5A] bg-[#FDF5EE]' : ''
+                  }`}
+                >
+                  <div className="flex items-center gap-0.5 text-[11px] font-mono font-bold">
+                    {!wkUnlocked && <Lock className="w-2.5 h-2.5 shrink-0 opacity-75" />}
+                    <span>W{wk}</span>
+                  </div>
+                  <span className="text-[9px] font-mono opacity-80 truncate max-w-full">
+                    {wk === 26 ? '21 May' : meta.scheduledDate.slice(0, 6)}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      )}
+
+      {/* Secondary Assessment Section Tabs */}
+      {!isExamActive && activeTab !== 'history' && (
+        <div className="flex flex-wrap items-center gap-2">
           <button
             onClick={() => setActiveTab('assessment')}
-            className={`px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider cursor-pointer transition-colors ${
+            className={`px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider cursor-pointer transition-colors flex items-center gap-1.5 ${
               activeTab === 'assessment'
                 ? 'bg-[#292929] text-white'
                 : 'bg-white text-[#292929] border border-[#E0DCD3] hover:bg-[#FAF8F5]'
             }`}
           >
-            Assessment Overview
+            <BarChart3 className="w-3.5 h-3.5 text-[#E7826D]" />
+            <span>Assessment Overview</span>
           </button>
           <button
             onClick={() => setActiveTab('leetcode')}
-            className={`px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider cursor-pointer transition-colors flex items-center gap-1.5 ${
+            className={`px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider cursor-pointer transition-colors flex items-center gap-1.5 ${
               activeTab === 'leetcode'
                 ? 'bg-[#292929] text-white'
                 : 'bg-white text-[#292929] border border-[#E0DCD3] hover:bg-[#FAF8F5]'
@@ -537,14 +709,14 @@ export const WeeklyAssessmentsPage: React.FC = () => {
           {isUnlocked && existingSubmission && (
             <button
               onClick={() => setActiveTab('review')}
-              className={`px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider cursor-pointer transition-colors flex items-center gap-1.5 ${
+              className={`px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider cursor-pointer transition-colors flex items-center gap-1.5 ${
                 activeTab === 'review'
                   ? 'bg-[#292929] text-white'
                   : 'bg-white text-[#292929] border border-[#E0DCD3] hover:bg-[#FAF8F5]'
               }`}
             >
               <Award className="w-3.5 h-3.5 text-[#E7826D]" />
-              <span>Rubric Grading & Weekly Review ({existingSubmission.percentage}%)</span>
+              <span>Rubric Grading &amp; Weekly Review ({existingSubmission.percentage}%)</span>
             </button>
           )}
         </div>
@@ -553,40 +725,45 @@ export const WeeklyAssessmentsPage: React.FC = () => {
       {/* ===================================================================== */}
       {/* STRICT LOCKED VIEW: ASSESSMENT OVERVIEW (zero questions/keys exposed) */}
       {/* ===================================================================== */}
-      {!isUnlocked && activeTab !== 'leetcode' && (
-        <div className="bg-white border border-[#E0DCD3] rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
+      {!isUnlocked && activeTab === 'assessment' && (
+        <div className="bg-white border border-[#E0DCD3] rounded-2xl p-6 sm:p-7 shadow-sm space-y-6">
           <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 border-b border-[#E0DCD3] pb-5">
             <div className="space-y-1.5">
-              <div className="flex flex-wrap items-center gap-2 text-xs">
+              <div className="flex flex-wrap items-center gap-2.5 text-xs">
                 <span className="px-2.5 py-0.5 rounded-md bg-[#292929] text-white font-bold flex items-center gap-1.5">
                   <Lock className="w-3 h-3 text-[#E7826D]" />
-                  <span>WEEK {currentMeta.weekNumber} LOCKED</span>
+                  <span>WEEK {currentMeta.weekNumber} (LOCKED)</span>
                 </span>
-                <span className="text-[#A8A29E]">·</span>
-                <span className="text-[#78716C] font-mono font-semibold">
+                <span className="text-[#78716C] font-mono font-semibold flex items-center gap-1">
+                  <Calendar className="w-3.5 h-3.5 text-[#D66F5A]" />
                   Unlocks: {lockStatus.unlockLabelIst}
                 </span>
                 <span className="text-[#A8A29E]">·</span>
-                <span className="text-[#78716C]">Study Window: {currentMeta.studyWindow}</span>
+                <span className="text-[#78716C] flex items-center gap-1">
+                  <Clock className="w-3.5 h-3.5 text-[#D66F5A]" />
+                  Study Window: {currentMeta.studyWindow}
+                </span>
               </div>
-              <h2 className="text-xl font-bold text-[#292929] pt-1">{currentMeta.title}</h2>
+              <h2 className="text-xl font-extrabold text-[#292929] pt-1">{currentMeta.title}</h2>
               <p className="text-xs text-[#78716C]">
                 Module: <strong className="text-[#292929]">{currentMeta.moduleTitle}</strong>
               </p>
             </div>
 
-            <span className="px-3.5 py-1.5 rounded-full text-xs font-bold bg-stone-100 text-stone-700 border border-stone-200 flex items-center gap-1.5 shrink-0 self-start">
-              <Lock className="w-3.5 h-3.5 text-[#E7826D]" />
+            <span className="px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#FFF7ED] text-[#9A3412] border border-[#FED7AA] flex items-center gap-1.5 shrink-0 self-start">
+              <Lock className="w-3.5 h-3.5 text-[#D66F5A]" />
               <span>LOCKED UNTIL {currentMeta.scheduledDate.toUpperCase()}</span>
             </span>
           </div>
 
-          {/* Strict IST Enforcement Notice + Live Countdown */}
-          <div className="p-5 rounded-2xl bg-[#FAF8F5] border border-[#E0DCD3] space-y-4">
-            <div className="flex items-start gap-3">
-              <ShieldCheck className="w-5 h-5 text-[#E7826D] shrink-0 mt-0.5" />
-              <div className="text-xs text-[#78716C] leading-relaxed">
-                <strong className="text-[#292929] block mb-1">
+          {/* Warm Peach Strict IST Enforcement Notice + Live Countdown */}
+          <div className="p-5 rounded-2xl bg-gradient-to-r from-[#FDF5EE] via-[#FAF0E6] to-[#F7E5D7] border border-[#F0D9C8] flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+            <div className="flex items-start gap-3 max-w-xl">
+              <div className="w-10 h-10 rounded-full bg-[#D66F5A] text-white flex items-center justify-center shrink-0 mt-0.5 shadow-xs">
+                <ShieldCheck className="w-5 h-5" />
+              </div>
+              <div className="text-xs text-[#5A5650] leading-relaxed">
+                <strong className="text-[#292929] text-sm block mb-1">
                   Strict Asia/Kolkata (IST) Date Lock Active
                 </strong>
                 All assessment questions, MCQ options, coding prompts, answer rubrics, and weekly LeetCode links remain strictly hidden until{' '}
@@ -594,33 +771,33 @@ export const WeeklyAssessmentsPage: React.FC = () => {
               </div>
             </div>
 
-            <div className="grid grid-cols-4 gap-3 max-w-md mx-auto pt-1">
-              <div className="bg-white border border-[#E0DCD3] rounded-xl p-3 text-center">
-                <span className="text-2xl font-extrabold font-mono text-[#292929] tabular-nums block">
+            <div className="grid grid-cols-4 gap-2.5 shrink-0">
+              <div className="bg-white border border-[#E5D8CA] rounded-xl px-4 py-2.5 text-center shadow-xs">
+                <span className="text-xl font-extrabold font-mono text-[#292929] tabular-nums block">
                   {String(lockStatus.days).padStart(2, '0')}
                 </span>
                 <span className="text-[10px] uppercase tracking-wider text-[#78716C] font-semibold">
                   Days
                 </span>
               </div>
-              <div className="bg-white border border-[#E0DCD3] rounded-xl p-3 text-center">
-                <span className="text-2xl font-extrabold font-mono text-[#292929] tabular-nums block">
+              <div className="bg-white border border-[#E5D8CA] rounded-xl px-4 py-2.5 text-center shadow-xs">
+                <span className="text-xl font-extrabold font-mono text-[#292929] tabular-nums block">
                   {String(lockStatus.hours).padStart(2, '0')}
                 </span>
                 <span className="text-[10px] uppercase tracking-wider text-[#78716C] font-semibold">
                   Hours
                 </span>
               </div>
-              <div className="bg-white border border-[#E0DCD3] rounded-xl p-3 text-center">
-                <span className="text-2xl font-extrabold font-mono text-[#292929] tabular-nums block">
+              <div className="bg-white border border-[#E5D8CA] rounded-xl px-4 py-2.5 text-center shadow-xs">
+                <span className="text-xl font-extrabold font-mono text-[#292929] tabular-nums block">
                   {String(lockStatus.minutes).padStart(2, '0')}
                 </span>
                 <span className="text-[10px] uppercase tracking-wider text-[#78716C] font-semibold">
                   Minutes
                 </span>
               </div>
-              <div className="bg-white border border-[#E0DCD3] rounded-xl p-3 text-center">
-                <span className="text-2xl font-extrabold font-mono text-[#E7826D] tabular-nums block">
+              <div className="bg-white border border-[#E5D8CA] rounded-xl px-4 py-2.5 text-center shadow-xs">
+                <span className="text-xl font-extrabold font-mono text-[#D66F5A] tabular-nums block">
                   {String(lockStatus.seconds).padStart(2, '0')}
                 </span>
                 <span className="text-[10px] uppercase tracking-wider text-[#78716C] font-semibold">
@@ -632,82 +809,88 @@ export const WeeklyAssessmentsPage: React.FC = () => {
 
           {/* Safe Assessment Structure Summary */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <div className="p-3.5 bg-[#FAF8F5] border border-[#E0DCD3] rounded-xl">
-              <span className="text-[11px] text-[#78716C] font-semibold block mb-1">Exam Duration</span>
-              <div className="flex items-center gap-1.5 text-sm font-bold text-[#292929]">
-                <Clock className="w-4 h-4 text-[#E7826D]" />
-                <span>3 Hours (180 Minutes)</span>
+            <div className="p-4 bg-[#FAF8F5] border border-[#E0DCD3] rounded-xl flex items-center gap-3">
+              <div className="w-9 h-9 rounded-full bg-[#FDF0EB] text-[#D66F5A] flex items-center justify-center shrink-0">
+                <Clock className="w-4 h-4" />
+              </div>
+              <div>
+                <span className="text-[11px] text-[#78716C] font-semibold block">Exam Duration</span>
+                <span className="text-sm font-bold text-[#292929]">3 Hours (180 Minutes)</span>
               </div>
             </div>
 
-            <div className="p-3.5 bg-[#FAF8F5] border border-[#E0DCD3] rounded-xl">
-              <span className="text-[11px] text-[#78716C] font-semibold block mb-1">Scoring & Pass Gate</span>
-              <div className="flex items-center gap-1.5 text-sm font-bold text-[#292929]">
-                <Award className="w-4 h-4 text-[#E7826D]" />
-                <span>
+            <div className="p-4 bg-[#FAF8F5] border border-[#E0DCD3] rounded-xl flex items-center gap-3">
+              <div className="w-9 h-9 rounded-full bg-[#FEF3C7] text-[#D97706] flex items-center justify-center shrink-0">
+                <Award className="w-4 h-4" />
+              </div>
+              <div>
+                <span className="text-[11px] text-[#78716C] font-semibold block">Scoring &amp; Pass Gate</span>
+                <span className="text-sm font-bold text-[#292929]">
                   {currentMeta.passThreshold}% ({currentMeta.totalPoints} Pts Total)
                 </span>
               </div>
             </div>
 
-            <div className="p-3.5 bg-[#FAF8F5] border border-[#E0DCD3] rounded-xl">
-              <span className="text-[11px] text-[#78716C] font-semibold block mb-1">Assessment Blueprint</span>
-              <span className="text-xs font-semibold text-[#292929]">
-                {currentMeta.questionBreakdown.mcqCount} MCQs · {currentMeta.questionBreakdown.codingCount} Coding/Debug · {currentMeta.questionBreakdown.writtenCount} Written · {currentMeta.questionBreakdown.leetcodeCount} LeetCode
-              </span>
+            <div className="p-4 bg-[#FAF8F5] border border-[#E0DCD3] rounded-xl flex items-center gap-3">
+              <div className="w-9 h-9 rounded-full bg-[#FDF0EB] text-[#D66F5A] flex items-center justify-center shrink-0">
+                <FileText className="w-4 h-4" />
+              </div>
+              <div>
+                <span className="text-[11px] text-[#78716C] font-semibold block">Assessment Blueprint</span>
+                <span className="text-xs font-bold text-[#292929]">
+                  {currentMeta.questionBreakdown.mcqCount} MCQs · {currentMeta.questionBreakdown.codingCount} Coding/Debug · {currentMeta.questionBreakdown.writtenCount} Written · {currentMeta.questionBreakdown.leetcodeCount} LeetCode
+                </span>
+              </div>
             </div>
           </div>
 
-          {/* Safe Weekly Topics Metadata Summary */}
-          <div className="space-y-4">
-            <div>
-              <span className="text-xs font-bold uppercase tracking-wider text-[#78716C] block mb-2">
-                Week {currentMeta.weekNumber} Syllabus Scope (Main Plan · DSA · Azure)
-              </span>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          {/* Safe Weekly Topics Metadata Summary (3-column matching Screenshot 8) */}
+          <div className="space-y-2.5">
+            <span className="text-xs font-extrabold uppercase tracking-wider text-[#292929] flex items-center gap-1.5">
+              <BookOpen className="w-4 h-4 text-[#D66F5A]" />
+              <span>Week {currentMeta.weekNumber} Syllabus Scope (Main Plan · DSA · Azure)</span>
+            </span>
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-3">
+              <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-2 self-start">
                 {currentMeta.topicsCovered.map((topic, i) => (
                   <div
                     key={i}
-                    className="flex items-center gap-2 p-2.5 rounded-lg bg-[#FAF8F5] border border-[#E0DCD3] text-xs text-[#292929]"
+                    className="flex items-center gap-2 p-2.5 rounded-xl bg-[#FAF8F5] border border-[#E0DCD3] text-xs text-[#292929]"
                   >
-                    <BookOpen className="w-3.5 h-3.5 text-[#E7826D] shrink-0" />
+                    <BookOpen className="w-3.5 h-3.5 text-[#D66F5A] shrink-0" />
                     <span>{topic}</span>
                   </div>
                 ))}
               </div>
+
+              {currentMeta.dsaTopics.length > 0 && (
+                <div className="lg:col-span-3 p-3.5 rounded-xl bg-[#FAF8F5] border border-[#E0DCD3] space-y-1.5">
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-[#292929] flex items-center gap-1.5">
+                    <Code2 className="w-3.5 h-3.5 text-[#D66F5A]" />
+                    <span>DSA Topics Covered</span>
+                  </span>
+                  <ul className="space-y-1 text-xs text-[#5A5650]">
+                    {currentMeta.dsaTopics.map((t, idx) => (
+                      <li key={idx}>• {t}</li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+
+              {currentMeta.azureTopics.length > 0 && (
+                <div className="lg:col-span-3 p-3.5 rounded-xl bg-[#FAF8F5] border border-[#E0DCD3] space-y-1.5">
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-[#292929] flex items-center gap-1.5">
+                    <FileText className="w-3.5 h-3.5 text-[#D66F5A]" />
+                    <span>Azure Topics Covered</span>
+                  </span>
+                  <ul className="space-y-1 text-xs text-[#5A5650]">
+                    {currentMeta.azureTopics.map((t, idx) => (
+                      <li key={idx}>• {t}</li>
+                    ))}
+                  </ul>
+                </div>
+              )}
             </div>
-
-            {(currentMeta.dsaTopics.length > 0 || currentMeta.azureTopics.length > 0) && (
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-1">
-                {currentMeta.dsaTopics.length > 0 && (
-                  <div className="p-3.5 rounded-xl bg-[#FAF8F5] border border-[#E0DCD3] space-y-1.5">
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-[#292929] flex items-center gap-1.5">
-                      <Code2 className="w-3.5 h-3.5 text-[#E7826D]" />
-                      <span>DSA Topics Covered</span>
-                    </span>
-                    <ul className="space-y-1 text-xs text-[#78716C]">
-                      {currentMeta.dsaTopics.map((t, idx) => (
-                        <li key={idx}>• {t}</li>
-                      ))}
-                    </ul>
-                  </div>
-                )}
-
-                {currentMeta.azureTopics.length > 0 && (
-                  <div className="p-3.5 rounded-xl bg-[#FAF8F5] border border-[#E0DCD3] space-y-1.5">
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-[#292929] flex items-center gap-1.5">
-                      <FileText className="w-3.5 h-3.5 text-[#E7826D]" />
-                      <span>Azure Topics Covered</span>
-                    </span>
-                    <ul className="space-y-1 text-xs text-[#78716C]">
-                      {currentMeta.azureTopics.map((t, idx) => (
-                        <li key={idx}>• {t}</li>
-                      ))}
-                    </ul>
-                  </div>
-                )}
-              </div>
-            )}
           </div>
         </div>
       )}

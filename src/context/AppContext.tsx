@@ -227,12 +227,28 @@ interface AppContextType {
   testModeEnabled: boolean;
   testModeDate: string | null;
   setSimulationMode: (enabled: boolean, isoDate?: string) => void;
+
+  // Global Background View Mode (persisted across navigation, refresh, and Owner/Guest sessions)
+  backgroundView: boolean;
+  setBackgroundView: (enabled: boolean) => void;
+  toggleBackgroundView: () => void;
 }
 
 const AppContext = createContext<AppContextType | undefined>(undefined);
 
 const START_DATE_MS = new Date(DAILY_PREPARATION_START_ISO_IST).getTime();
 const preparationStartForRole = (role: UserRole) => role === 'owner' ? OWNER_RELAUNCH_START_ISO_IST : DAILY_PREPARATION_START_ISO_IST;
+
+const BACKGROUND_VIEW_STORAGE_KEY = 'steevens_tracker_background_view_v1';
+
+const readStoredBackgroundView = (): boolean => {
+  try {
+    if (typeof window === 'undefined' || !window.localStorage) return false;
+    return window.localStorage.getItem(BACKGROUND_VIEW_STORAGE_KEY) === 'true';
+  } catch {
+    return false;
+  }
+};
 
 export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   // Never preload Owner personal data into active React state prior to authentication.
@@ -257,6 +273,49 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const [isOwnerSupabaseSessionActive, setIsOwnerSupabaseSessionActive] = useState<boolean>(false);
   const [lastAuthError, setLastAuthError] = useState<string | null>(null);
   const clearAuthError = useCallback(() => setLastAuthError(null), []);
+  const [backgroundView, setBackgroundViewState] = useState<boolean>(() => readStoredBackgroundView());
+
+  const setBackgroundView = useCallback((enabled: boolean) => {
+    setBackgroundViewState(enabled);
+    try {
+      if (typeof window !== 'undefined' && window.localStorage) {
+        window.localStorage.setItem(BACKGROUND_VIEW_STORAGE_KEY, enabled ? 'true' : 'false');
+      }
+    } catch {
+      // Ignore storage quota/privacy restrictions
+    }
+  }, []);
+
+  const toggleBackgroundView = useCallback(() => {
+    setBackgroundViewState(prev => {
+      const next = !prev;
+      try {
+        if (typeof window !== 'undefined' && window.localStorage) {
+          window.localStorage.setItem(BACKGROUND_VIEW_STORAGE_KEY, next ? 'true' : 'false');
+        }
+      } catch {
+        // Ignore storage quota/privacy restrictions
+      }
+      return next;
+    });
+  }, []);
+
+  useEffect(() => {
+    if (typeof document !== 'undefined') {
+      document.documentElement.dataset.backgroundView = backgroundView ? 'on' : 'off';
+    }
+  }, [backgroundView]);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const handleStorage = (event: StorageEvent) => {
+      if (event.key === BACKGROUND_VIEW_STORAGE_KEY) {
+        setBackgroundViewState(event.newValue === 'true');
+      }
+    };
+    window.addEventListener('storage', handleStorage);
+    return () => window.removeEventListener('storage', handleStorage);
+  }, []);
 
   const saveTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const cloudSaveTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -2231,7 +2290,10 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       resetGuestPreview,
       testModeEnabled,
       testModeDate,
-      setSimulationMode
+      setSimulationMode,
+      backgroundView,
+      setBackgroundView,
+      toggleBackgroundView
     }),
     [
       state,
@@ -2308,7 +2370,10 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       resetGuestPreview,
       testModeEnabled,
       testModeDate,
-      setSimulationMode
+      setSimulationMode,
+      backgroundView,
+      setBackgroundView,
+      toggleBackgroundView
     ]
   );
 

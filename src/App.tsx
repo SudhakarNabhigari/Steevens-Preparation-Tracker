@@ -1,6 +1,6 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { AppProvider, useApp } from './context/AppContext';
-import { Navigation } from './components/Navigation';
+import { Navigation, SidebarNavigation } from './components/Navigation';
 import { LoginScreen } from './components/LoginScreen';
 import { LockScreen } from './components/LockScreen';
 import { HomeDashboard } from './components/HomeDashboard';
@@ -19,9 +19,18 @@ import { DoubtNotebookPage } from './components/DoubtNotebookPage';
 import { PreparationCalendarPage } from './components/PreparationCalendarPage';
 import { DailyAiResourcesPage } from './components/DailyAiResourcesPage';
 import { RelaunchScreen } from './components/RelaunchScreen';
+import { MasterScenicBackground } from './components/BrandAssets';
+import { BookOpen, Calendar } from 'lucide-react';
 
 const AppContent: React.FC = () => {
-  const { state, currentPage, userRole, isPreparationLocked, ownerRelaunchTransitionReady } = useApp();
+  const {
+    state,
+    currentPage,
+    userRole,
+    isPreparationLocked,
+    ownerRelaunchTransitionReady
+  } = useApp();
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   if (!state.isAuthenticated) {
     return <LoginScreen />;
@@ -70,22 +79,41 @@ const AppContent: React.FC = () => {
     }
   };
 
-  return (
-    <div className="min-h-screen bg-[#F3EFE6] text-[#292929] flex flex-col font-sans">
-      <Navigation />
-      <main className="flex-1 pb-16">{renderCurrentView()}</main>
-      <SmartTimerModal />
+  const hasStickyBottomTimerBar =
+    currentPage === 'today_work' || currentPage === 'dsa_track' || currentPage === 'azure_track';
 
-      <footer className="border-t border-[#E0DCD3] bg-[#FAF8F5] py-6 px-4 text-center text-xs text-[#78716C]">
-        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
-          <span className="font-semibold text-[#292929]">
-            STEEVEN'S 180-DAY PREPARATION TRACKER · Main (180d) · DSA in C++ (100d) · Azure (100d)
-          </span>
-          <span className="font-mono">
-            23 November 2026 – 21 May 2027 · Asia/Kolkata (IST)
-          </span>
-        </div>
-      </footer>
+  return (
+    <div className="min-h-screen text-[#292929] flex font-sans relative">
+      <MasterScenicBackground />
+
+      <SidebarNavigation
+        mobileOpen={mobileMenuOpen}
+        onCloseMobile={() => setMobileMenuOpen(false)}
+      />
+
+      <div className="flex-1 min-w-0 flex flex-col min-h-screen relative z-10">
+        <Navigation onOpenMobileMenu={() => setMobileMenuOpen(true)} />
+
+        <main className={`relative z-10 flex-1 ${hasStickyBottomTimerBar ? 'pb-24' : 'pb-12'}`}>
+          {renderCurrentView()}
+        </main>
+        <SmartTimerModal />
+
+        <footer className="relative z-10 border-t border-[#E0DCD3] bg-[#FAF8F5]/92 backdrop-blur-xs py-4 px-4 sm:px-6 text-xs text-[#78716C]">
+          <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+            <span className="font-semibold text-[#292929] flex items-center gap-2">
+              <BookOpen className="w-3.5 h-3.5 text-[#E7826D] shrink-0" />
+              <span>
+                STEEVEN&apos;S 180-DAY PREPARATION TRACKER · Main (180d) · DSA in C++ (100d) · Azure (100d)
+              </span>
+            </span>
+            <span className="font-mono flex items-center gap-1.5">
+              <Calendar className="w-3.5 h-3.5 text-[#E7826D] shrink-0" />
+              <span>23 November 2026 – 21 May 2027 · Asia/Kolkata (IST)</span>
+            </span>
+          </div>
+        </footer>
+      </div>
     </div>
   );
 };

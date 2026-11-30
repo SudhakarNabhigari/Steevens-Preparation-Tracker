@@ -13,7 +13,8 @@ import {
   EyeOff,
   Sliders,
   Lock,
-  RefreshCw
+  RefreshCw,
+  Settings as SettingsIcon
 } from 'lucide-react';
 
 export const SettingsPage: React.FC = () => {
@@ -135,26 +136,31 @@ export const SettingsPage: React.FC = () => {
   }, [testModeEnabled, testModeDate]);
 
   return (
-    <div className="max-w-4xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
-      {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#E0DCD3]">
-        <div>
-          <h1 className="text-2xl sm:text-3xl font-bold text-[#292929] tracking-tight">
-            APPLICATION SETTINGS
-          </h1>
-          <p className="text-xs sm:text-sm text-[#78716C] mt-1">
-            {isOwner
-              ? 'Manage security preferences, shared application configuration, simulation testing, and data storage.'
-              : "Guest Preview Mode: preferences are temporary and local. Owner credentials and controls remain protected."}
-          </p>
+    <div className="max-w-5xl mx-auto px-4 sm:px-6 py-5 sm:py-6 space-y-5">
+      {/* Header matching Screenshot 16 */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-1">
+        <div className="scenic-heading-surface px-4 py-2.5 flex items-start gap-3 w-fit max-w-full">
+          <div className="w-10 h-10 rounded-full bg-[#FDF0EB] border border-[#F3C8B2] text-[#D66F5A] flex items-center justify-center shrink-0 mt-0.5">
+            <SettingsIcon className="w-5 h-5" />
+          </div>
+          <div>
+            <h1 className="text-2xl sm:text-[26px] font-extrabold text-[#292929] tracking-tight leading-tight">
+              APPLICATION <span className="text-[#D66F5A]">SETTINGS</span>
+            </h1>
+            <p className="text-xs sm:text-sm text-[#5A5650] mt-0.5">
+              {isOwner
+                ? 'Manage security preferences, shared application configuration, simulation testing, and data storage.'
+                : 'Guest Preview Mode: preferences are temporary and local. Owner credentials and controls remain protected.'}
+            </p>
+          </div>
         </div>
 
         {!isOwner && (
           <button
             onClick={handleSyncLatest}
-            className="px-3 py-1.5 rounded-xl bg-white hover:bg-[#FAF8F5] border border-[#E0DCD3] text-[#292929] text-xs font-semibold flex items-center gap-1.5 cursor-pointer shadow-sm shrink-0 self-start sm:self-auto"
+            className="px-3.5 py-2 rounded-full bg-white hover:bg-[#FAF8F5] border border-[#E0DCD3] text-[#292929] text-xs font-semibold flex items-center gap-1.5 cursor-pointer shadow-xs shrink-0 self-start sm:self-auto"
           >
-            <RefreshCw className={`w-3.5 h-3.5 text-[#E7826D] ${isSyncing ? 'animate-spin' : ''}`} />
+            <RefreshCw className={`w-3.5 h-3.5 text-[#D66F5A] ${isSyncing ? 'animate-spin' : ''}`} />
             <span>Sync Shared Config</span>
           </button>
         )}
@@ -173,16 +179,16 @@ export const SettingsPage: React.FC = () => {
       )}
 
       {/* Shared defaults with role-local Guest overrides */}
-      <div className="bg-white border border-[#E0DCD3] rounded-2xl p-6 shadow-sm space-y-4">
-        <div className="flex items-center justify-between border-b border-[#E0DCD3] pb-3">
-          <div className="flex items-center gap-2 text-sm font-bold text-[#292929] uppercase tracking-wider">
-            <Sliders className="w-4 h-4 text-[#E7826D]" />
+      <div className="bg-white border border-[#E0DCD3] rounded-2xl p-5 sm:p-6 shadow-xs space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E0DCD3] pb-3">
+          <div className="flex items-center gap-2 text-sm font-extrabold text-[#292929] uppercase tracking-wider">
+            <Sliders className="w-4 h-4 text-[#D66F5A]" />
             <span>Shared Application Preferences</span>
           </div>
           <span
-            className={`text-[10px] font-bold px-2.5 py-0.5 rounded-full ${
+            className={`text-[10px] font-bold px-3 py-1 rounded-full ${
               isOwner
-                ? 'bg-[#E7826D]/15 text-[#E7826D] border border-[#E7826D]/30'
+                ? 'bg-[#FDF0EB] text-[#D66F5A] border border-[#F3C8B2]'
                 : 'bg-stone-100 text-stone-600 border border-stone-200'
             }`}
           >
@@ -197,7 +203,7 @@ export const SettingsPage: React.FC = () => {
           </div>
         )}
 
-        <form onSubmit={handleSaveSharedPreferences} className="space-y-4 text-xs">
+        <form onSubmit={handleSaveSharedPreferences} className="space-y-3.5 text-xs">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label className="block font-semibold text-[#292929] mb-1">
@@ -207,7 +213,7 @@ export const SettingsPage: React.FC = () => {
                 type="text"
                 value={prepTitle}
                 onChange={(e) => setPrepTitle(e.target.value)}
-                className="w-full px-3 py-2 bg-[#FAF8F5] border border-[#E0DCD3] rounded-xl text-[#292929] focus:outline-none focus:border-[#E7826D] disabled:opacity-80 disabled:cursor-not-allowed"
+                className="w-full px-3.5 py-2 bg-[#FAF8F5] border border-[#E0DCD3] rounded-full text-[#292929] focus:outline-none focus:border-[#E7826D] focus:bg-white transition-colors"
               />
             </div>
 
@@ -221,7 +227,7 @@ export const SettingsPage: React.FC = () => {
                 max={12}
                 value={dailyGoalHours}
                 onChange={(e) => setDailyGoalHours(Number(e.target.value))}
-                className="w-full px-3 py-2 bg-[#FAF8F5] border border-[#E0DCD3] rounded-xl text-[#292929] font-mono focus:outline-none focus:border-[#E7826D] disabled:opacity-80 disabled:cursor-not-allowed"
+                className="w-full px-3.5 py-2 bg-[#FAF8F5] border border-[#E0DCD3] rounded-full text-[#292929] font-mono focus:outline-none focus:border-[#E7826D] focus:bg-white transition-colors"
               />
             </div>
           </div>
@@ -234,7 +240,7 @@ export const SettingsPage: React.FC = () => {
               type="text"
               value={scheduleNote}
               onChange={(e) => setScheduleNote(e.target.value)}
-              className="w-full px-3 py-2 bg-[#FAF8F5] border border-[#E0DCD3] rounded-xl text-[#292929] focus:outline-none focus:border-[#E7826D] disabled:opacity-80 disabled:cursor-not-allowed"
+              className="w-full px-3.5 py-2 bg-[#FAF8F5] border border-[#E0DCD3] rounded-full text-[#292929] focus:outline-none focus:border-[#E7826D] focus:bg-white transition-colors"
             />
           </div>
 
@@ -246,7 +252,7 @@ export const SettingsPage: React.FC = () => {
               type="text"
               value={libraryNotice}
               onChange={(e) => setLibraryNotice(e.target.value)}
-              className="w-full px-3 py-2 bg-[#FAF8F5] border border-[#E0DCD3] rounded-xl text-[#292929] focus:outline-none focus:border-[#E7826D] disabled:opacity-80 disabled:cursor-not-allowed"
+              className="w-full px-3.5 py-2 bg-[#FAF8F5] border border-[#E0DCD3] rounded-full text-[#292929] focus:outline-none focus:border-[#E7826D] focus:bg-white transition-colors"
             />
           </div>
 
@@ -256,36 +262,34 @@ export const SettingsPage: React.FC = () => {
                 type="checkbox"
                 checked={weekendGuidance}
                 onChange={(e) => setWeekendGuidance(e.target.checked)}
-                className="rounded border-[#E0DCD3] text-[#E7826D] focus:ring-[#E7826D] w-4 h-4"
+                className="rounded border-[#E0DCD3] text-[#D66F5A] focus:ring-[#E7826D] w-4 h-4"
               />
               <span className="font-semibold text-[#292929]">
-                Enable Weekend Assessment & Revision Guidance
+                Enable Weekend Assessment &amp; Revision Guidance
               </span>
             </label>
 
-            {
-              <button
-                type="submit"
-                className="px-4 py-2 bg-[#E7826D] hover:bg-[#D66F5A] text-white text-xs font-bold rounded-xl flex items-center gap-1.5 cursor-pointer shadow-sm transition-colors uppercase tracking-wider"
-              >
-                <Save className="w-3.5 h-3.5" />
-                <span>Save Shared Preferences</span>
-              </button>
-            }
+            <button
+              type="submit"
+              className="px-5 py-2.5 bg-gradient-to-r from-[#C85A32] to-[#E07553] hover:opacity-95 text-white text-xs font-bold rounded-full flex items-center justify-center gap-1.5 cursor-pointer shadow-sm transition-opacity uppercase tracking-wider"
+            >
+              <Save className="w-3.5 h-3.5" />
+              <span>Save Shared Preferences</span>
+            </button>
           </div>
         </form>
       </div>
 
       {/* Profile & Security Credentials Card (Owner Only) */}
       {isOwner && (
-        <div className="bg-white border border-[#E0DCD3] rounded-2xl p-6 shadow-sm space-y-4">
+        <div className="bg-white border border-[#E0DCD3] rounded-2xl p-5 sm:p-6 shadow-xs space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E0DCD3] pb-3">
-            <div className="flex items-center gap-2 text-sm font-bold text-[#292929] uppercase tracking-wider">
-              <User className="w-4 h-4 text-[#E7826D]" />
+            <div className="flex items-center gap-2 text-sm font-extrabold text-[#292929] uppercase tracking-wider">
+              <User className="w-4 h-4 text-[#D66F5A]" />
               <span>Account Security &amp; Credentials</span>
             </div>
             <span
-              className={`text-[10px] font-bold px-2.5 py-0.5 rounded-full border ${
+              className={`text-[10px] font-bold px-3 py-1 rounded-full border ${
                 isOwnerSupabaseSessionActive
                   ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
                   : isSupabaseAuthConfigured
@@ -314,45 +318,58 @@ export const SettingsPage: React.FC = () => {
             </div>
           )}
 
-          <form onSubmit={handleSaveCredentials} className="space-y-4 max-w-md">
-            <div>
-              <label className="block text-xs font-semibold text-[#292929] mb-1">
-                Account Username
-              </label>
-              <input
-                type="text"
-                required
-                value={username}
-                onChange={(e) => setUsername(e.target.value)}
-                className="w-full px-3 py-2 bg-[#FAF8F5] border border-[#E0DCD3] rounded-xl text-xs sm:text-sm text-[#292929] focus:outline-none focus:border-[#E7826D] focus:bg-white transition-colors"
-              />
-            </div>
-
-            <div>
-              <div className="flex items-center justify-between mb-1">
-                <label className="block text-xs font-semibold text-[#292929]">
-                  New Password (Optional)
+          <form onSubmit={handleSaveCredentials} className="space-y-3">
+            <div className="grid grid-cols-1 md:grid-cols-12 gap-3 items-end">
+              <div className="md:col-span-4">
+                <label className="block text-xs font-semibold text-[#292929] mb-1">
+                  Account Username
                 </label>
+                <input
+                  type="text"
+                  required
+                  value={username}
+                  onChange={(e) => setUsername(e.target.value)}
+                  className="w-full px-3.5 py-2 bg-[#FAF8F5] border border-[#E0DCD3] rounded-full text-xs sm:text-sm text-[#292929] focus:outline-none focus:border-[#E7826D] focus:bg-white transition-colors"
+                />
+              </div>
+
+              <div className="md:col-span-5">
+                <div className="flex items-center justify-between mb-1">
+                  <label className="block text-xs font-semibold text-[#292929]">
+                    New Password (Optional)
+                  </label>
+                  <button
+                    type="button"
+                    onClick={() => setShowPassword(!showPassword)}
+                    className="text-xs text-[#78716C] hover:text-[#292929] flex items-center gap-1 cursor-pointer"
+                  >
+                    {showPassword ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
+                    <span>{showPassword ? 'Hide' : 'Show'}</span>
+                  </button>
+                </div>
+                <input
+                  type={showPassword ? 'text' : 'password'}
+                  placeholder="Leave blank to keep current password"
+                  value={newPassword}
+                  onChange={(e) => setNewPassword(e.target.value)}
+                  className="w-full px-3.5 py-2 bg-[#FAF8F5] border border-[#E0DCD3] rounded-full text-xs sm:text-sm text-[#292929] placeholder:text-[#A8A29E] focus:outline-none focus:border-[#E7826D] focus:bg-white font-mono transition-colors"
+                />
+              </div>
+
+              <div className="md:col-span-3 flex md:justify-end">
                 <button
-                  type="button"
-                  onClick={() => setShowPassword(!showPassword)}
-                  className="text-xs text-[#78716C] hover:text-[#292929] flex items-center gap-1 cursor-pointer"
+                  type="submit"
+                  disabled={isUpdatingCredentials}
+                  className="w-full md:w-auto px-4 py-2.5 bg-[#292929] hover:bg-[#404040] disabled:opacity-50 text-white text-xs font-bold rounded-full flex items-center justify-center gap-1.5 cursor-pointer shadow-xs transition-colors uppercase tracking-wider whitespace-nowrap"
                 >
-                  {showPassword ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
-                  <span>{showPassword ? 'Hide' : 'Show'}</span>
+                  <Save className="w-3.5 h-3.5" />
+                  <span>{isUpdatingCredentials ? 'Updating...' : 'Update Credentials'}</span>
                 </button>
               </div>
-              <input
-                type={showPassword ? 'text' : 'password'}
-                placeholder="Leave blank to keep current password"
-                value={newPassword}
-                onChange={(e) => setNewPassword(e.target.value)}
-                className="w-full px-3 py-2 bg-[#FAF8F5] border border-[#E0DCD3] rounded-xl text-xs sm:text-sm text-[#292929] placeholder:text-[#A8A29E] focus:outline-none focus:border-[#E7826D] focus:bg-white font-mono transition-colors"
-              />
             </div>
 
             {newPassword && (
-              <div>
+              <div className="max-w-sm">
                 <label className="block text-xs font-semibold text-[#292929] mb-1">
                   Confirm New Password
                 </label>
@@ -361,28 +378,19 @@ export const SettingsPage: React.FC = () => {
                   placeholder="Repeat new password"
                   value={confirmPassword}
                   onChange={(e) => setConfirmPassword(e.target.value)}
-                  className="w-full px-3 py-2 bg-[#FAF8F5] border border-[#E0DCD3] rounded-xl text-xs sm:text-sm text-[#292929] placeholder:text-[#A8A29E] focus:outline-none focus:border-[#E7826D] focus:bg-white font-mono transition-colors"
+                  className="w-full px-3.5 py-2 bg-[#FAF8F5] border border-[#E0DCD3] rounded-full text-xs sm:text-sm text-[#292929] placeholder:text-[#A8A29E] focus:outline-none focus:border-[#E7826D] focus:bg-white font-mono transition-colors"
                 />
               </div>
             )}
-
-            <button
-              type="submit"
-              disabled={isUpdatingCredentials}
-              className="px-4 py-2 bg-[#292929] hover:bg-[#404040] disabled:opacity-50 text-white text-xs font-bold rounded-xl flex items-center gap-1.5 cursor-pointer shadow-sm transition-colors uppercase tracking-wider"
-            >
-              <Save className="w-3.5 h-3.5" />
-              <span>{isUpdatingCredentials ? 'Updating...' : 'Update Credentials'}</span>
-            </button>
           </form>
         </div>
       )}
 
       {/* System Timezone & Dates */}
-      <div className="bg-white border border-[#E0DCD3] rounded-2xl p-6 shadow-sm space-y-4">
-        <div className="flex items-center gap-2 text-sm font-bold text-[#292929] uppercase tracking-wider border-b border-[#E0DCD3] pb-3">
-          <Clock className="w-4 h-4 text-[#E7826D]" />
-          <span>Timezone & Schedule Configuration</span>
+      <div className="bg-white border border-[#E0DCD3] rounded-2xl p-5 sm:p-6 shadow-xs space-y-4">
+        <div className="flex items-center gap-2 text-sm font-extrabold text-[#292929] uppercase tracking-wider border-b border-[#E0DCD3] pb-3">
+          <Clock className="w-4 h-4 text-[#D66F5A]" />
+          <span>Timezone &amp; Schedule Configuration</span>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
@@ -391,7 +399,7 @@ export const SettingsPage: React.FC = () => {
             <span className="font-mono font-bold text-[#292929]">
               {state.sharedSettings?.timezoneLabel || 'Asia/Kolkata (IST, UTC+05:30)'}
             </span>
-            <span className="text-[10px] text-[#78716C] block mt-1">Used for midnight resets & daily study tracking</span>
+            <span className="text-[10px] text-[#78716C] block mt-1">Used for midnight resets &amp; daily study tracking</span>
           </div>
 
           <div className="p-3.5 bg-[#FAF8F5] border border-[#E0DCD3] rounded-xl">
@@ -403,16 +411,16 @@ export const SettingsPage: React.FC = () => {
       </div>
 
       {/* Date Simulation & TEST MODE (Ephemeral Schedule Preview Only) */}
-      <div className="bg-white border border-[#E0DCD3] rounded-2xl p-6 shadow-sm space-y-4">
-        <div className="flex items-center justify-between border-b border-[#E0DCD3] pb-3">
-          <div className="flex items-center gap-2 text-sm font-bold text-[#292929] uppercase tracking-wider">
-            <Sparkles className="w-4 h-4 text-[#E7826D]" />
+      <div className="bg-white border border-[#E0DCD3] rounded-2xl p-5 sm:p-6 shadow-xs space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E0DCD3] pb-3">
+          <div className="flex items-center gap-2 text-sm font-extrabold text-[#292929] uppercase tracking-wider">
+            <Sparkles className="w-4 h-4 text-[#D66F5A]" />
             <span>TEST MODE — Read-Only Schedule Preview</span>
           </div>
           <span
-            className={`text-[10px] font-bold px-2.5 py-0.5 rounded-full ${
+            className={`text-[10px] font-bold px-3 py-1 rounded-full ${
               testModeEnabled
-                ? 'bg-[#E7826D]/15 text-[#E7826D] border border-[#E7826D]/30'
+                ? 'bg-[#FDF0EB] text-[#D66F5A] border border-[#F3C8B2]'
                 : 'bg-stone-100 text-stone-600 border border-stone-200'
             }`}
           >
@@ -431,7 +439,7 @@ export const SettingsPage: React.FC = () => {
             <div className="flex flex-wrap gap-2 pt-1">
               <button
                 onClick={() => setSimulationMode(false)}
-                className={`px-3.5 py-2 rounded-xl text-xs font-semibold cursor-pointer border transition-colors ${
+                className={`px-4 py-2 rounded-full text-xs font-semibold cursor-pointer border transition-colors ${
                   !testModeEnabled
                     ? 'bg-[#292929] text-white border-[#292929]'
                     : 'bg-white text-[#292929] border-[#E0DCD3] hover:bg-[#FAF8F5]'
@@ -442,31 +450,31 @@ export const SettingsPage: React.FC = () => {
 
               <button
                 onClick={() => setSimulationMode(true, '2026-11-23T09:00:00+05:30')}
-                className="px-3.5 py-2 rounded-xl bg-white hover:bg-[#FAF8F5] text-[#292929] border border-[#E0DCD3] text-xs font-semibold cursor-pointer transition-colors"
+                className="px-4 py-2 rounded-full bg-white hover:bg-[#FAF8F5] text-[#292929] border border-[#E0DCD3] text-xs font-semibold cursor-pointer transition-colors"
               >
                 Preview Day 1 Date (23 Nov 2026)
               </button>
 
               <button
                 onClick={() => setSimulationMode(true, '2026-11-28T09:00:00+05:30')}
-                className="px-3.5 py-2 rounded-xl bg-white hover:bg-[#FAF8F5] text-[#292929] border border-[#E0DCD3] text-xs font-semibold cursor-pointer transition-colors"
+                className="px-4 py-2 rounded-full bg-white hover:bg-[#FAF8F5] text-[#292929] border border-[#E0DCD3] text-xs font-semibold cursor-pointer transition-colors"
               >
                 Preview Day 6 Date (28 Nov 2026)
               </button>
             </div>
 
-            <div className="pt-2 flex flex-wrap items-center gap-3">
+            <div className="pt-1 flex flex-wrap items-center gap-3">
               <input
                 type="date"
                 value={customSimDate}
                 min="2026-11-23"
                 max="2027-05-21"
                 onChange={(e) => setCustomSimDate(e.target.value)}
-                className="px-3 py-1.5 bg-[#FAF8F5] border border-[#E0DCD3] rounded-xl text-xs text-[#292929] focus:outline-none focus:border-[#E7826D]"
+                className="px-3.5 py-2 bg-[#FAF8F5] border border-[#E0DCD3] rounded-full text-xs text-[#292929] focus:outline-none focus:border-[#E7826D]"
               />
               <button
                 onClick={handleCustomSimulate}
-                className="px-3.5 py-1.5 rounded-xl bg-[#E7826D] hover:bg-[#D66F5A] text-white text-xs font-bold cursor-pointer shadow-sm uppercase tracking-wider"
+                className="px-5 py-2 rounded-full bg-gradient-to-r from-[#C85A32] to-[#E07553] hover:opacity-95 text-white text-xs font-bold cursor-pointer shadow-xs uppercase tracking-wider"
               >
                 Preview Selected Date (Test Mode)
               </button>

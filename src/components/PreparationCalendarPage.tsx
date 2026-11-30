@@ -6,6 +6,7 @@ import { AZURE_100_DAYS } from '../data/azureSyllabus';
 import { DaySchedule, TrackDaySchedule, TrackId } from '../types';
 import { DAILY_PREPARATION_START_ISO_IST, getDayLockStatus, MAIN_TRACK_MAX_DAYS, SUB_TRACK_MAX_DAYS } from '../utils/dailyLock';
 import { OWNER_RELAUNCH_START_ISO_IST } from '../utils/relaunch';
+import { EditorialHeroBanner } from './BrandAssets';
 import {
   Calendar as CalendarIcon,
   ChevronLeft,
@@ -16,7 +17,8 @@ import {
   Layers,
   Code2,
   Cloud,
-  Lock
+  Lock,
+  Flag
 } from 'lucide-react';
 
 type UnifiedCalendarDay =
@@ -38,7 +40,7 @@ export const PreparationCalendarPage: React.FC = () => {
 
   const [selectedTrack, setSelectedTrack] = useState<TrackId>('main');
   const [viewYear, setViewYear] = useState<number>(2026);
-  const [viewMonth, setViewMonth] = useState<number>(10); // 10 = November 2026
+  const [viewMonth, setViewMonth] = useState<number>(10); // November 2026
   const [selectedDayModal, setSelectedDayModal] = useState<UnifiedCalendarDay | null>(null);
 
   const handlePrevMonth = () => {
@@ -61,16 +63,16 @@ export const PreparationCalendarPage: React.FC = () => {
 
   const handleJumpToStart = () => {
     setViewYear(2026);
-    setViewMonth(10); // Nov 2026
+    setViewMonth(10);
   };
 
   const handleJumpToEnd = () => {
     if (selectedTrack === 'main') {
       setViewYear(2027);
-      setViewMonth(4); // May 2027
+      setViewMonth(4);
     } else {
       setViewYear(2027);
-      setViewMonth(2); // The 100-day tracks now conclude in March.
+      setViewMonth(2);
     }
   };
 
@@ -140,58 +142,56 @@ export const PreparationCalendarPage: React.FC = () => {
   };
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
-      {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#E0DCD3]">
-        <div>
-          <div className="flex items-center gap-2 text-xs text-[#E7826D] font-bold mb-1">
-            <CalendarIcon className="w-4 h-4" />
-            <span>
-              {selectedTrack === 'main'
-                ? 'MAIN PLAN · 180-DAY TIMELINE'
-                : selectedTrack === 'dsa'
-                ? 'DSA IN C++ · 100-DAY TIMELINE'
-                : 'AZURE · 100-DAY TIMELINE'}
-            </span>
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 py-5 sm:py-6 space-y-5">
+      {/* Warm Peach Editorial Hero Banner */}
+      <EditorialHeroBanner
+        eyebrow={
+          selectedTrack === 'main'
+            ? 'MAIN PLAN · 180-DAY TIMELINE'
+            : selectedTrack === 'dsa'
+            ? 'DSA IN C++ · 100-DAY TIMELINE'
+            : 'AZURE · 100-DAY TIMELINE'
+        }
+        titlePrefix="PREPARATION"
+        titleAccent="CALENDAR"
+        subtitle={
+          selectedTrack === 'main'
+            ? 'Visual calendar from 23 November 2026 to 21 May 2027 (Main Plan).'
+            : 'Visual calendar from 23 November 2026 to 02 March 2027 (100-Day Independent Track).'
+        }
+        icon={<CalendarIcon className="w-6 h-6" />}
+        artwork="desk"
+        rightAction={
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              onClick={handleJumpToStart}
+              className="px-3.5 py-2 rounded-full bg-white border border-[#E0DCD3] hover:bg-[#FAF8F5] text-xs font-bold text-[#292929] transition-colors cursor-pointer shadow-sm flex items-center gap-1.5 whitespace-nowrap"
+            >
+              <CalendarIcon className="w-3.5 h-3.5 text-[#D66F5A]" />
+              <span>Launch (Nov 2026)</span>
+            </button>
+            <button
+              onClick={handleJumpToEnd}
+              className="px-3.5 py-2 rounded-full bg-white border border-[#E0DCD3] hover:bg-[#FAF8F5] text-xs font-bold text-[#292929] transition-colors cursor-pointer shadow-sm flex items-center gap-1.5 whitespace-nowrap"
+            >
+              <Flag className="w-3.5 h-3.5 text-[#D66F5A]" />
+              <span>{selectedTrack === 'main' ? 'Final Day (May 2027)' : 'Day 100 (Mar 2027)'}</span>
+            </button>
           </div>
-          <h1 className="text-2xl sm:text-3xl font-bold text-[#292929] tracking-tight">
-            PREPARATION CALENDAR
-          </h1>
-          <p className="text-xs sm:text-sm text-[#78716C] mt-1">
-            {selectedTrack === 'main'
-              ? 'Visual calendar from 23 November 2026 to 21 May 2027 (Main Plan).'
-              : 'Visual calendar from 23 November 2026 to 02 March 2027 (100-Day Independent Track).'}
-          </p>
-        </div>
+        }
+      />
 
-        {/* Quick Month Jump Buttons */}
-        <div className="flex items-center gap-2">
-          <button
-            onClick={handleJumpToStart}
-            className="px-3 py-1.5 rounded-xl bg-white border border-[#E0DCD3] hover:bg-[#FAF8F5] text-xs font-semibold text-[#292929] transition-colors cursor-pointer shadow-sm"
-          >
-            Launch (Nov 2026)
-          </button>
-          <button
-            onClick={handleJumpToEnd}
-            className="px-3 py-1.5 rounded-xl bg-white border border-[#E0DCD3] hover:bg-[#FAF8F5] text-xs font-semibold text-[#292929] transition-colors cursor-pointer shadow-sm"
-          >
-            {selectedTrack === 'main' ? 'Final Day (May 2027)' : 'Day 100 (Mar 2027)'}
-          </button>
-        </div>
-      </div>
-
-      {/* Independent Track Switcher */}
-      <div className="flex flex-wrap items-center gap-2 p-1.5 bg-white border border-[#E0DCD3] rounded-2xl shadow-sm">
+      {/* Segmented 3-Track Switcher */}
+      <div className="flex flex-wrap items-center gap-2 p-1.5 bg-white border border-[#E0DCD3] rounded-full shadow-sm">
         <button
           onClick={() => {
             setSelectedTrack('main');
             setSelectedDayModal(null);
           }}
-          className={`flex-1 min-w-[160px] flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold transition-colors cursor-pointer ${
+          className={`flex-1 min-w-[160px] flex items-center justify-center gap-2 px-4 py-2.5 rounded-full text-xs font-bold transition-colors cursor-pointer ${
             selectedTrack === 'main'
-              ? 'bg-[#292929] text-[#F3EFE6]'
-              : 'text-[#78716C] hover:text-[#292929] hover:bg-[#FAF8F5]'
+              ? 'bg-[#262524] text-[#F3EFE6] shadow-sm'
+              : 'text-[#6B655E] hover:text-[#292929] hover:bg-[#FAF8F5]'
           }`}
         >
           <Layers className="w-4 h-4 text-[#E7826D]" />
@@ -203,10 +203,10 @@ export const PreparationCalendarPage: React.FC = () => {
             setSelectedTrack('dsa');
             setSelectedDayModal(null);
           }}
-          className={`flex-1 min-w-[160px] flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold transition-colors cursor-pointer ${
+          className={`flex-1 min-w-[160px] flex items-center justify-center gap-2 px-4 py-2.5 rounded-full text-xs font-bold transition-colors cursor-pointer ${
             selectedTrack === 'dsa'
-              ? 'bg-[#292929] text-[#F3EFE6]'
-              : 'text-[#78716C] hover:text-[#292929] hover:bg-[#FAF8F5]'
+              ? 'bg-[#262524] text-[#F3EFE6] shadow-sm'
+              : 'text-[#6B655E] hover:text-[#292929] hover:bg-[#FAF8F5]'
           }`}
         >
           <Code2 className="w-4 h-4 text-[#E7826D]" />
@@ -218,10 +218,10 @@ export const PreparationCalendarPage: React.FC = () => {
             setSelectedTrack('azure');
             setSelectedDayModal(null);
           }}
-          className={`flex-1 min-w-[160px] flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold transition-colors cursor-pointer ${
+          className={`flex-1 min-w-[160px] flex items-center justify-center gap-2 px-4 py-2.5 rounded-full text-xs font-bold transition-colors cursor-pointer ${
             selectedTrack === 'azure'
-              ? 'bg-[#292929] text-[#F3EFE6]'
-              : 'text-[#78716C] hover:text-[#292929] hover:bg-[#FAF8F5]'
+              ? 'bg-[#262524] text-[#F3EFE6] shadow-sm'
+              : 'text-[#6B655E] hover:text-[#292929] hover:bg-[#FAF8F5]'
           }`}
         >
           <Cloud className="w-4 h-4 text-[#E7826D]" />
@@ -229,63 +229,66 @@ export const PreparationCalendarPage: React.FC = () => {
         </button>
       </div>
 
-      {/* Legend & Month Navigation Bar */}
-      <div className="bg-white border border-[#E0DCD3] rounded-2xl p-4 sm:p-5 shadow-sm space-y-4">
+      {/* Calendar Card */}
+      <div className="bg-white border border-[#E0DCD3] rounded-2xl p-4 sm:p-6 shadow-sm space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <div className="flex items-center gap-1">
               <button
                 onClick={handlePrevMonth}
-                className="p-2 rounded-xl bg-[#FAF8F5] hover:bg-[#E0DCD3] text-[#292929] border border-[#E0DCD3] transition-colors cursor-pointer"
+                className="p-2 rounded-full bg-[#FAF8F5] hover:bg-[#E0DCD3] text-[#292929] border border-[#E0DCD3] transition-colors cursor-pointer"
                 title="Previous Month"
               >
                 <ChevronLeft className="w-4 h-4" />
               </button>
               <button
                 onClick={handleNextMonth}
-                className="p-2 rounded-xl bg-[#FAF8F5] hover:bg-[#E0DCD3] text-[#292929] border border-[#E0DCD3] transition-colors cursor-pointer"
+                className="p-2 rounded-full bg-[#FAF8F5] hover:bg-[#E0DCD3] text-[#292929] border border-[#E0DCD3] transition-colors cursor-pointer"
                 title="Next Month"
               >
                 <ChevronRight className="w-4 h-4" />
               </button>
             </div>
 
-            <h2 className="text-xl sm:text-2xl font-bold text-[#292929] tracking-tight">
-              {monthNames[viewMonth]} {viewYear}
-            </h2>
+            <div className="flex items-center gap-2">
+              <CalendarIcon className="w-5 h-5 text-[#D66F5A]" />
+              <h2 className="text-xl sm:text-2xl font-extrabold text-[#292929] tracking-tight">
+                {monthNames[viewMonth]} {viewYear}
+              </h2>
+            </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3 text-xs">
+          <div className="flex flex-wrap items-center gap-3.5 text-xs">
             <span className="flex items-center gap-1.5">
               <span className="w-3 h-3 rounded-full bg-[#16A34A]" />
-              <span className="text-[#292929] font-medium">Completed</span>
+              <span className="text-[#292929] font-semibold">Completed</span>
             </span>
             <span className="flex items-center gap-1.5">
               <span className="w-3 h-3 rounded-full bg-[#E7826D]" />
-              <span className="text-[#292929] font-medium">In Progress</span>
+              <span className="text-[#292929] font-semibold">In Progress</span>
             </span>
             <span className="flex items-center gap-1.5">
               <span className="w-3 h-3 rounded-full bg-stone-300" />
-              <span className="text-[#78716C]">Upcoming / Not Started</span>
+              <span className="text-[#78716C] font-medium">Upcoming / Not Started</span>
             </span>
             <span className="flex items-center gap-1.5">
               <span className="w-3 h-3 rounded-full bg-[#DC2626]" />
-              <span className="text-[#292929] font-medium">Incomplete Past Day</span>
+              <span className="text-[#292929] font-semibold">Incomplete Past Day</span>
             </span>
           </div>
         </div>
 
         {/* Calendar Grid */}
         <div className="overflow-x-auto">
-          <div className="min-w-[640px]">
-            <div className="grid grid-cols-7 gap-2 pb-2 text-center text-xs font-bold text-[#78716C] uppercase tracking-wider">
+          <div className="min-w-[660px]">
+            <div className="grid grid-cols-7 gap-2 pb-2 text-center text-[11px] font-extrabold text-[#78716C] uppercase tracking-wider">
               <div>Mon</div>
               <div>Tue</div>
               <div>Wed</div>
               <div>Thu</div>
               <div>Fri</div>
-              <div className="text-[#E7826D]">Sat (Revision/Exam)</div>
-              <div className="text-[#78716C]">Sun (Review)</div>
+              <div className="text-[#D66F5A]">Sat (Revision/Exam)</div>
+              <div>Sun (Review)</div>
             </div>
 
             <div className="grid grid-cols-7 gap-2">
@@ -294,7 +297,7 @@ export const PreparationCalendarPage: React.FC = () => {
                   return (
                     <div
                       key={`empty_${idx}`}
-                      className="h-24 sm:h-28 rounded-xl bg-[#FAF8F5]/50 border border-transparent"
+                      className="h-24 sm:h-28 rounded-xl bg-[#FAF8F5]/60 border border-[#EAE3D8]/60"
                     />
                   );
                 }
@@ -320,9 +323,9 @@ export const PreparationCalendarPage: React.FC = () => {
                     indicatorDot = 'bg-[#16A34A]';
                     dayBadgeStyle = 'bg-emerald-100 text-emerald-800 font-bold';
                   } else if (status === 'in-progress') {
-                    cellBg = 'bg-[#FAF8F5] border-[#E7826D]';
+                    cellBg = 'bg-[#FFFBF7] border-[#E7826D]';
                     indicatorDot = 'bg-[#E7826D]';
-                    dayBadgeStyle = 'bg-[#E7826D]/15 text-[#E7826D] font-bold';
+                    dayBadgeStyle = 'bg-[#FDF0EB] text-[#D66F5A] font-bold';
                   } else if (status === 'incomplete') {
                     cellBg = 'bg-rose-50/60 border-rose-300';
                     indicatorDot = 'bg-[#DC2626]';
@@ -330,10 +333,10 @@ export const PreparationCalendarPage: React.FC = () => {
                   } else {
                     cellBg = 'bg-white border-[#E0DCD3] hover:border-[#292929]/30';
                     indicatorDot = 'bg-stone-300';
-                    dayBadgeStyle = 'bg-[#FAF8F5] text-[#292929] font-semibold';
+                    dayBadgeStyle = 'bg-[#FAF8F5] text-[#292929] font-bold';
                   }
                 } else {
-                  cellBg = 'bg-[#FAF8F5]/40 border-stone-200 opacity-50';
+                  cellBg = 'bg-[#FAF8F5]/60 border-[#EAE3D8] opacity-65';
                 }
 
                 const durationBadge =
@@ -378,10 +381,10 @@ export const PreparationCalendarPage: React.FC = () => {
 
                     {isPreparationDay ? (
                       <div className="space-y-0.5 my-1">
-                        <p className="text-[10px] sm:text-[11px] font-semibold text-[#292929] line-clamp-1 leading-tight">
+                        <p className="text-[10.5px] sm:text-[11px] font-bold text-[#292929] line-clamp-1 leading-tight">
                           {entry.data.topic}
                         </p>
-                        <span className="text-[9px] text-[#78716C] block line-clamp-1">
+                        <span className="text-[9.5px] text-[#78716C] block line-clamp-1">
                           {subtitleText}
                         </span>
                       </div>
@@ -390,14 +393,16 @@ export const PreparationCalendarPage: React.FC = () => {
                     )}
 
                     {isPreparationDay && (
-                      <div className="flex items-center justify-between text-[10px] text-[#78716C] pt-1 border-t border-[#E0DCD3]/60">
+                      <div className="flex items-center justify-between text-[10px] text-[#78716C] pt-1 border-t border-[#EAE3D8]/70">
                         <div className="flex items-center gap-1 font-mono">
                           <span className={`w-2 h-2 rounded-full ${indicatorDot}`} />
-                          <span className="hidden sm:inline">
+                          <span>
                             {taskStats.completed}/{taskStats.total}
                           </span>
                         </div>
-                        <span className="font-mono text-[9px] text-[#A8A29E]">{durationBadge}</span>
+                        <span className="font-mono text-[10px] font-semibold text-[#78716C]">
+                          {durationBadge}
+                        </span>
                       </div>
                     )}
                   </div>
@@ -509,7 +514,7 @@ export const PreparationCalendarPage: React.FC = () => {
                 return (
                   <>
                     <div className="space-y-1 text-xs">
-                      <span className="text-[#78716C] font-semibold">Module & Daily Focus:</span>
+                      <span className="text-[#78716C] font-semibold">Module &amp; Daily Focus:</span>
                       <p className="p-2.5 rounded-xl bg-[#FAF8F5] border border-[#E0DCD3] text-[#292929]">
                         <strong className="text-[#E7826D]">
                           Module {selectedDayModal.data.moduleNumber}:

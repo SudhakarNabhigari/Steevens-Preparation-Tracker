@@ -24,6 +24,7 @@ import {
   Lock,
   RefreshCw
 } from 'lucide-react';
+import { EditorialHeroBanner, UI_ARTWORK } from './BrandAssets';
 
 const CATEGORIES: ResourceCategory[] = [
   'Official Documentation',
@@ -497,48 +498,45 @@ export const ResourceLibraryPage: React.FC = () => {
   );
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
-      {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#E0DCD3]">
-        <div>
-          <div className="flex items-center gap-2 text-xs text-[#E7826D] font-bold mb-1">
-            <BookOpen className="w-4 h-4" />
-            <span>GENAI ENGINEER PREPARATION</span>
-          </div>
-          <h1 className="text-2xl sm:text-3xl font-bold text-[#292929] tracking-tight">
-            RESOURCE LIBRARY
-          </h1>
-          <p className="text-xs sm:text-sm text-[#78716C] mt-1">
-            {state.sharedSettings?.resourceLibraryNotice ||
-              'Organize official docs, research papers, tutorials, technical blogs, and personal notes mapped across 180 days.'}
-          </p>
-        </div>
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 py-5 sm:py-6 space-y-5">
+      {/* Hero Banner matching Screenshot 11 */}
+      <EditorialHeroBanner
+        eyebrow="GENAI ENGINEER PREPARATION"
+        titlePrefix="Resource"
+        titleAccent="Library"
+        subtitle={
+          state.sharedSettings?.resourceLibraryNotice ||
+          'Organize official docs, research papers, tutorials, technical blogs, and personal notes mapped across 180 days.'
+        }
+        icon={<BookOpen className="w-6 h-6" />}
+        artwork="desk"
+      />
 
-        <div className="flex items-center gap-2 shrink-0">
+      {/* Right-aligned CTA Row matching Screenshot 11 */}
+      <div className="flex flex-wrap items-center justify-end gap-2">
+        {!isOwner && (
           <button
-            onClick={handleOpenAdd}
-            className="px-4 py-2.5 rounded-xl bg-[#E7826D] hover:bg-[#D66F5A] active:bg-[#C85D48] text-white text-xs font-bold flex items-center gap-2 cursor-pointer shadow-md shadow-[#E7826D]/30 transition-all uppercase tracking-wider shrink-0"
+            onClick={handleSyncLatest}
+            className="px-3.5 py-2 rounded-full bg-white hover:bg-[#FAF8F5] border border-[#E0DCD3] text-[#292929] text-xs font-semibold flex items-center gap-1.5 cursor-pointer shadow-xs"
+            title="Refresh latest resources added by Steeven"
           >
-            <Plus className="w-4 h-4" />
-            <span>Add Resource</span>
+            <RefreshCw className={`w-3.5 h-3.5 text-[#D66F5A] ${isSyncing ? 'animate-spin' : ''}`} />
+            <span>Sync</span>
           </button>
-          {!isOwner && (
-            <button
-              onClick={handleSyncLatest}
-              className="px-3 py-1.5 rounded-xl bg-white hover:bg-[#FAF8F5] border border-[#E0DCD3] text-[#292929] text-xs font-semibold flex items-center gap-1.5 cursor-pointer shadow-sm"
-              title="Refresh latest resources added by Steeven"
-            >
-              <RefreshCw className={`w-3.5 h-3.5 text-[#E7826D] ${isSyncing ? 'animate-spin' : ''}`} />
-              <span>Sync</span>
-            </button>
-          )}
-        </div>
+        )}
+        <button
+          onClick={handleOpenAdd}
+          className="px-5 py-2.5 rounded-full bg-gradient-to-r from-[#C85A32] to-[#E07553] hover:opacity-95 text-white text-xs font-bold flex items-center gap-2 cursor-pointer shadow-sm transition-all shrink-0"
+        >
+          <Plus className="w-4 h-4" />
+          <span>Add Resource</span>
+        </button>
       </div>
 
       {/* Guest sandbox notice */}
       {!isOwner && (
-        <div className="p-4 rounded-xl bg-white border border-[#E0DCD3] text-xs text-[#78716C] flex items-start gap-3 shadow-sm">
-          <Lock className="w-4 h-4 text-[#E7826D] shrink-0 mt-0.5" />
+        <div className="p-4 rounded-2xl bg-white border border-[#E0DCD3] text-xs text-[#78716C] flex items-start gap-3 shadow-xs">
+          <Lock className="w-4 h-4 text-[#D66F5A] shrink-0 mt-0.5" />
           <div className="space-y-0.5">
             <span className="font-bold text-[#292929] block">
               Guest Resource Library (Temporary Sandbox)
@@ -550,31 +548,31 @@ export const ResourceLibraryPage: React.FC = () => {
         </div>
       )}
 
-      {/* Search and Filters Bar */}
-      <div className="bg-white border border-[#E0DCD3] rounded-2xl p-4 sm:p-5 space-y-3 shadow-sm">
+      {/* Search and Filters Bar matching Screenshot 11 */}
+      <div className="bg-white border border-[#E0DCD3] rounded-2xl p-4 sm:p-5 space-y-3 shadow-xs">
         <div className="flex flex-col md:flex-row gap-3 items-stretch md:items-center">
           {/* Keyword Search */}
           <div className="relative flex-1">
-            <Search className="w-4 h-4 text-[#A8A29E] absolute left-3 top-1/2 -translate-y-1/2" />
+            <Search className="w-4 h-4 text-[#A8A29E] absolute left-3.5 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search resources by title, topic, notes, or tags (e.g., pgvector, Attention, RRF)..."
-              className="w-full pl-9 pr-4 py-2 bg-[#FAF8F5] border border-[#E0DCD3] rounded-xl text-xs sm:text-sm text-[#292929] placeholder:text-[#A8A29E] focus:outline-none focus:border-[#E7826D] focus:bg-white transition-colors"
+              className="w-full pl-10 pr-4 py-2.5 bg-[#FAF8F5] border border-[#E0DCD3] rounded-full text-xs sm:text-sm text-[#292929] placeholder:text-[#A8A29E] focus:outline-none focus:border-[#E7826D] focus:bg-white transition-colors"
             />
           </div>
 
           {/* Group View Selector */}
-          <div className="flex items-center gap-1.5 p-1 bg-[#FAF8F5] border border-[#E0DCD3] rounded-xl text-xs shrink-0">
-            <span className="text-[#78716C] text-[11px] px-2 font-semibold">Group by:</span>
+          <div className="flex items-center gap-1 p-1 bg-[#FAF8F5] border border-[#E0DCD3] rounded-full text-xs shrink-0">
+            <span className="text-[#78716C] text-[11px] px-2.5 font-semibold">Group by:</span>
             {(['list', 'week', 'day', 'category'] as const).map(mode => (
               <button
                 key={mode}
                 onClick={() => setGroupBy(mode)}
-                className={`px-2.5 py-1 rounded-lg capitalize font-semibold transition-colors cursor-pointer ${
+                className={`px-3 py-1.5 rounded-full capitalize font-semibold transition-colors cursor-pointer ${
                   groupBy === mode
-                    ? 'bg-[#292929] text-white shadow-sm'
+                    ? 'bg-[#292929] text-white shadow-xs'
                     : 'text-[#78716C] hover:text-[#292929]'
                 }`}
               >
@@ -590,7 +588,7 @@ export const ResourceLibraryPage: React.FC = () => {
           <select
             value={selectedCategory}
             onChange={(e) => setSelectedCategory(e.target.value)}
-            className="px-3 py-1.5 bg-[#FAF8F5] border border-[#E0DCD3] rounded-xl text-xs text-[#292929] focus:outline-none focus:border-[#E7826D] cursor-pointer"
+            className="px-3.5 py-1.5 bg-[#FAF8F5] border border-[#E0DCD3] rounded-full text-xs font-medium text-[#292929] focus:outline-none focus:border-[#E7826D] cursor-pointer"
           >
             <option value="all">All Categories</option>
             {CATEGORIES.map(c => (
@@ -602,7 +600,7 @@ export const ResourceLibraryPage: React.FC = () => {
           <select
             value={selectedWeekFilter}
             onChange={(e) => setSelectedWeekFilter(e.target.value)}
-            className="px-3 py-1.5 bg-[#FAF8F5] border border-[#E0DCD3] rounded-xl text-xs text-[#292929] focus:outline-none focus:border-[#E7826D] cursor-pointer"
+            className="px-3.5 py-1.5 bg-[#FAF8F5] border border-[#E0DCD3] rounded-full text-xs font-medium text-[#292929] focus:outline-none focus:border-[#E7826D] cursor-pointer"
           >
             <option value="all">All Weeks</option>
             {Array.from({ length: 26 }, (_, i) => i + 1).map(wk => (
@@ -614,7 +612,7 @@ export const ResourceLibraryPage: React.FC = () => {
           <select
             value={selectedDayFilter}
             onChange={(e) => setSelectedDayFilter(e.target.value)}
-            className="px-3 py-1.5 bg-[#FAF8F5] border border-[#E0DCD3] rounded-xl text-xs text-[#292929] focus:outline-none focus:border-[#E7826D] cursor-pointer"
+            className="px-3.5 py-1.5 bg-[#FAF8F5] border border-[#E0DCD3] rounded-full text-xs font-medium text-[#292929] focus:outline-none focus:border-[#E7826D] cursor-pointer"
           >
             <option value="all">All Days</option>
             {Array.from({ length: 180 }, (_, i) => i + 1).map(d => (
@@ -627,7 +625,7 @@ export const ResourceLibraryPage: React.FC = () => {
             <select
               value={selectedTagFilter}
               onChange={(e) => setSelectedTagFilter(e.target.value)}
-              className="px-3 py-1.5 bg-[#FAF8F5] border border-[#E0DCD3] rounded-xl text-xs text-[#292929] focus:outline-none focus:border-[#E7826D] cursor-pointer"
+              className="px-3.5 py-1.5 bg-[#FAF8F5] border border-[#E0DCD3] rounded-full text-xs font-medium text-[#292929] focus:outline-none focus:border-[#E7826D] cursor-pointer"
             >
               <option value="all">All Tags</option>
               {allTags.map(tag => (
@@ -639,23 +637,23 @@ export const ResourceLibraryPage: React.FC = () => {
           {/* Important toggle */}
           <button
             onClick={() => setFilterImportantOnly(!filterImportantOnly)}
-            className={`px-3 py-1.5 rounded-xl border flex items-center gap-1.5 transition-colors cursor-pointer font-semibold ${
+            className={`px-3.5 py-1.5 rounded-full border flex items-center gap-1.5 transition-colors cursor-pointer font-semibold ${
               filterImportantOnly
-                ? 'bg-[#E7826D]/15 border-[#E7826D] text-[#E7826D]'
-                : 'bg-[#FAF8F5] border-[#E0DCD3] text-[#78716C] hover:text-[#292929]'
+                ? 'bg-[#E7826D]/15 border-[#E7826D] text-[#D66F5A]'
+                : 'bg-[#FAF8F5] border-[#E0DCD3] text-[#5A5650] hover:text-[#292929]'
             }`}
           >
-            <Star className={`w-3.5 h-3.5 ${filterImportantOnly ? 'fill-[#E7826D]' : ''}`} />
+            <Star className={`w-3.5 h-3.5 text-[#D66F5A] ${filterImportantOnly ? 'fill-[#D66F5A]' : ''}`} />
             <span>Important Only</span>
           </button>
 
           {/* Completed toggle */}
           <button
             onClick={() => setFilterCompletedOnly(!filterCompletedOnly)}
-            className={`px-3 py-1.5 rounded-xl border flex items-center gap-1.5 transition-colors cursor-pointer font-semibold ${
+            className={`px-3.5 py-1.5 rounded-full border flex items-center gap-1.5 transition-colors cursor-pointer font-semibold ${
               filterCompletedOnly
                 ? 'bg-emerald-50 border-emerald-300 text-emerald-800'
-                : 'bg-[#FAF8F5] border-[#E0DCD3] text-[#78716C] hover:text-[#292929]'
+                : 'bg-[#FAF8F5] border-[#E0DCD3] text-[#5A5650] hover:text-[#292929]'
             }`}
           >
             <CheckCircle2 className="w-3.5 h-3.5 text-[#16A34A]" />
@@ -673,7 +671,7 @@ export const ResourceLibraryPage: React.FC = () => {
                 setFilterImportantOnly(false);
                 setFilterCompletedOnly(false);
               }}
-              className="text-[#E7826D] hover:underline text-xs font-semibold ml-auto"
+              className="text-[#D66F5A] hover:underline text-xs font-semibold ml-auto cursor-pointer"
             >
               Reset Filters
             </button>
@@ -685,25 +683,29 @@ export const ResourceLibraryPage: React.FC = () => {
       <div className="flex items-center justify-between text-xs text-[#78716C] px-1">
         <span>Showing <strong className="text-[#292929]">{filteredResources.length}</strong> of {resources.length} saved resources</span>
         {!isOwner && (
-          <span className="text-[#E7826D] font-semibold">Temporary Guest Library · isolated from Owner</span>
+          <span className="text-[#D66F5A] font-semibold">Temporary Guest Library · isolated from Owner</span>
         )}
       </div>
 
       {/* Main Content Area */}
       {resources.length === 0 ? (
-        <div className="bg-white border border-[#E0DCD3] rounded-2xl p-12 text-center space-y-4 shadow-sm">
-          <div className="w-16 h-16 rounded-2xl bg-[#FAF8F5] border border-[#E0DCD3] text-[#E7826D] flex items-center justify-center mx-auto shadow-sm">
-            <BookOpen className="w-8 h-8" />
+        <div className="bg-white border border-[#E0DCD3] rounded-2xl p-10 sm:p-12 text-center space-y-4 shadow-xs">
+          <div className="w-52 h-32 mx-auto rounded-2xl overflow-hidden border border-[#E5D8CA] bg-[#FDF9F5] shadow-xs">
+            <img
+              src={UI_ARTWORK.heroStudyDesk}
+              alt=""
+              className="w-full h-full object-cover"
+            />
           </div>
-          <div className="space-y-1">
-            <h3 className="text-lg font-bold text-[#292929]">No Learning Resources Added Yet</h3>
-            <p className="text-xs text-[#78716C] max-w-md mx-auto">
+          <div className="space-y-1.5">
+            <h3 className="text-lg font-extrabold text-[#292929]">No Learning Resources Added Yet</h3>
+            <p className="text-xs text-[#78716C] max-w-md mx-auto leading-relaxed">
               Bookmark official docs, research papers, YouTube videos, and architecture guides mapped to your preparation schedule.
             </p>
           </div>
           <button
             onClick={handleOpenAdd}
-            className="px-5 py-2.5 rounded-xl bg-[#E7826D] hover:bg-[#D66F5A] text-white text-xs font-bold uppercase tracking-wider cursor-pointer shadow-md shadow-[#E7826D]/30 inline-flex items-center gap-2"
+            className="px-6 py-2.5 rounded-full bg-gradient-to-r from-[#C85A32] to-[#E07553] hover:opacity-95 text-white text-xs font-bold cursor-pointer shadow-sm inline-flex items-center gap-2"
           >
             <Plus className="w-4 h-4" />
             <span>Add Your First Resource</span>

@@ -4,8 +4,14 @@ import { RETAINED_REFERENCES, ALL_180_DAYS } from '../data/syllabus';
 import {
   FileText,
   Search,
-  CheckCircle2
+  CheckCircle2,
+  Layers,
+  Calendar,
+  Bookmark,
+  Link2,
+  AlertTriangle
 } from 'lucide-react';
+import { EditorialHeroBanner } from './BrandAssets';
 
 export const OriginalRoadmapPage: React.FC = () => {
   const { setSelectedDayNumber, setCurrentPage } = useApp();
@@ -31,38 +37,34 @@ export const OriginalRoadmapPage: React.FC = () => {
   const audit = RETAINED_REFERENCES.contentAudit;
 
   return (
-    <div className="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
-      {/* Header */}
-      <div className="pb-4 border-b border-[#E0DCD3]">
-        <div className="flex items-center gap-2 text-xs text-[#E7826D] font-bold mb-1">
-          <FileText className="w-4 h-4" />
-          <span>SINGLE SOURCE OF TRUTH · 20-PAGE COMPLETE SYLLABUS</span>
-        </div>
-        <h1 className="text-2xl sm:text-3xl font-bold text-[#292929] tracking-tight">
-          ORIGINAL ROADMAP & 100% CONTENT AUDIT
-        </h1>
-        <p className="text-xs sm:text-sm text-[#78716C] mt-1">
-          Full extracted source syllabus from FINAL_RAG_180_DAY_COMPLETE_LEARNING_SYLLABUS.pdf with complete traceability mapping.
-        </p>
-      </div>
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 py-5 sm:py-6 space-y-5">
+      {/* Hero Banner matching Screenshot 14 */}
+      <EditorialHeroBanner
+        eyebrow="SINGLE SOURCE OF TRUTH · 20-PAGE COMPLETE SYLLABUS"
+        titlePrefix="ORIGINAL ROADMAP &"
+        titleAccent="100% CONTENT AUDIT"
+        subtitle="Full extracted source syllabus from FINAL_RAG_180_DAY_COMPLETE_LEARNING_SYLLABUS.pdf with complete traceability mapping."
+        icon={<FileText className="w-6 h-6" />}
+        artwork="desk"
+      />
 
       {/* Global Search Bar */}
-      <div className="bg-white border border-[#E0DCD3] rounded-2xl p-4 sm:p-5 shadow-sm">
+      <div className="bg-white border border-[#E0DCD3] rounded-2xl p-4 shadow-xs">
         <div className="relative">
-          <Search className="w-4 h-4 text-[#A8A29E] absolute left-3.5 top-1/2 -translate-y-1/2" />
+          <Search className="w-4 h-4 text-[#A8A29E] absolute left-4 top-1/2 -translate-y-1/2" />
           <input
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search any keyword to find its exact Day, Module, and PDF Page (e.g. pgvector, BM25, RRF, Ragas, Celery, parent-child)..."
-            className="w-full pl-10 pr-4 py-2.5 bg-[#FAF8F5] border border-[#E0DCD3] rounded-xl text-xs sm:text-sm text-[#292929] placeholder:text-[#A8A29E] focus:outline-none focus:border-[#E7826D] focus:bg-white transition-colors"
+            className="w-full pl-11 pr-4 py-2.5 bg-[#FAF8F5] border border-[#E0DCD3] rounded-full text-xs sm:text-sm text-[#292929] placeholder:text-[#A8A29E] focus:outline-none focus:border-[#E7826D] focus:bg-white transition-colors"
           />
         </div>
 
         {/* Live Search Results Drawer if user typed query */}
         {searchQuery.trim() && (
           <div className="mt-4 pt-4 border-t border-[#E0DCD3] space-y-2 max-h-80 overflow-y-auto">
-            <span className="text-xs font-semibold text-[#E7826D] block">
+            <span className="text-xs font-semibold text-[#D66F5A] block">
               Found {searchResults.length} matching schedule days:
             </span>
 
@@ -80,10 +82,10 @@ export const OriginalRoadmapPage: React.FC = () => {
                     className="p-2.5 rounded-xl bg-[#FAF8F5] border border-[#E0DCD3] hover:border-[#E7826D] text-left transition-colors cursor-pointer group"
                   >
                     <div className="flex items-center justify-between text-xs mb-1">
-                      <span className="font-mono font-bold text-[#E7826D]">Day {match.dayNumber} ({match.dateString})</span>
+                      <span className="font-mono font-bold text-[#D66F5A]">Day {match.dayNumber} ({match.dateString})</span>
                       <span className="text-[10px] text-[#78716C]">PDF Page {match.pdfPage}</span>
                     </div>
-                    <span className="text-xs font-semibold text-[#292929] block group-hover:text-[#E7826D]">{match.topic}</span>
+                    <span className="text-xs font-semibold text-[#292929] block group-hover:text-[#D66F5A]">{match.topic}</span>
                     <span className="text-[11px] text-[#78716C] line-clamp-1 mt-0.5">{match.subtopics.join(', ')}</span>
                   </button>
                 ))}
@@ -93,8 +95,8 @@ export const OriginalRoadmapPage: React.FC = () => {
         )}
       </div>
 
-      {/* Retained Reference Navigation Tabs */}
-      <div className="flex flex-wrap items-center gap-1.5 p-1.5 bg-white border border-[#E0DCD3] rounded-xl overflow-x-auto text-xs shadow-sm">
+      {/* Retained Reference Navigation Tabs matching Screenshot 14 */}
+      <div className="flex flex-wrap items-center gap-1.5 p-2 bg-white border border-[#E0DCD3] rounded-2xl text-xs shadow-xs">
         {[
           { id: 'audit', label: '100% Content Audit' },
           { id: 'api', label: 'API Contract (Page 6)' },
@@ -108,10 +110,10 @@ export const OriginalRoadmapPage: React.FC = () => {
           <button
             key={tab.id}
             onClick={() => setActiveTab(tab.id as any)}
-            className={`px-3 py-2 rounded-lg font-bold transition-colors cursor-pointer whitespace-nowrap ${
+            className={`px-3.5 py-2 rounded-full font-bold transition-colors cursor-pointer whitespace-nowrap ${
               activeTab === tab.id
-                ? 'bg-[#292929] text-white shadow-sm'
-                : 'text-[#78716C] hover:text-[#292929] hover:bg-[#FAF8F5]'
+                ? 'bg-[#292929] text-white shadow-xs'
+                : 'text-[#5A5650] hover:text-[#292929] bg-[#FAF8F5] border border-[#E0DCD3]'
             }`}
           >
             {tab.label}
@@ -124,62 +126,116 @@ export const OriginalRoadmapPage: React.FC = () => {
       {/* 1. Content Audit Tab */}
       {activeTab === 'audit' && (
         <div className="space-y-6">
-          <div className="bg-white border border-[#E0DCD3] rounded-2xl p-6 shadow-sm space-y-6">
-            <div>
-              <h2 className="text-lg font-bold text-[#292929]">Source-Content Coverage Audit</h2>
-              <p className="text-xs text-[#78716C] mt-1">
-                Audited against FINAL_RAG_180_DAY_COMPLETE_LEARNING_SYLLABUS.pdf (Pages 1 through 20).
-              </p>
+          <div className="bg-white border border-[#E0DCD3] rounded-2xl p-6 shadow-xs space-y-6">
+            <div className="flex items-start gap-3">
+              <div className="w-10 h-10 rounded-full bg-[#FDF0EB] text-[#D66F5A] flex items-center justify-center shrink-0">
+                <Layers className="w-5 h-5" />
+              </div>
+              <div>
+                <h2 className="text-lg font-extrabold text-[#292929]">Source-Content Coverage Audit</h2>
+                <p className="text-xs text-[#78716C] mt-0.5">
+                  Audited against FINAL_RAG_180_DAY_COMPLETE_LEARNING_SYLLABUS.pdf (Pages 1 through 20).
+                </p>
+              </div>
             </div>
 
-            {/* Audit Numbers Matrix */}
+            {/* Audit Numbers Matrix matching Screenshot 14 */}
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
-              <div className="p-3.5 bg-[#FAF8F5] border border-[#E0DCD3] rounded-xl">
-                <span className="text-[11px] text-[#78716C] font-semibold block mb-1">Total PDF Pages</span>
-                <span className="text-xl font-bold font-mono text-[#292929] tabular-nums">{audit.totalPages}</span>
+              <div className="p-3.5 bg-[#FAF8F5] border border-[#E0DCD3] rounded-xl flex items-center gap-3">
+                <div className="w-8 h-8 rounded-full bg-[#FDF0EB] text-[#D66F5A] flex items-center justify-center shrink-0">
+                  <FileText className="w-4 h-4" />
+                </div>
+                <div>
+                  <span className="text-[11px] text-[#78716C] font-semibold block">Total PDF Pages</span>
+                  <span className="text-xl font-extrabold font-mono text-[#292929] tabular-nums">{audit.totalPages}</span>
+                </div>
               </div>
-              <div className="p-3.5 bg-[#FAF8F5] border border-[#E0DCD3] rounded-xl">
-                <span className="text-[11px] text-[#78716C] font-semibold block mb-1">Extracted Items</span>
-                <span className="text-xl font-bold font-mono text-[#E7826D] tabular-nums">{audit.extractedItemsCount}</span>
+
+              <div className="p-3.5 bg-[#FAF8F5] border border-[#E0DCD3] rounded-xl flex items-center gap-3">
+                <div className="w-8 h-8 rounded-full bg-[#FDF0EB] text-[#D66F5A] flex items-center justify-center shrink-0">
+                  <Layers className="w-4 h-4" />
+                </div>
+                <div>
+                  <span className="text-[11px] text-[#78716C] font-semibold block">Extracted Items</span>
+                  <span className="text-xl font-extrabold font-mono text-[#D66F5A] tabular-nums">{audit.extractedItemsCount}</span>
+                </div>
               </div>
-              <div className="p-3.5 bg-[#FAF8F5] border border-[#E0DCD3] rounded-xl">
-                <span className="text-[11px] text-[#78716C] font-semibold block mb-1">Assigned to Days</span>
-                <span className="text-xl font-bold font-mono text-[#16A34A] tabular-nums">{audit.assignedDaysCount}</span>
+
+              <div className="p-3.5 bg-[#FAF8F5] border border-[#E0DCD3] rounded-xl flex items-center gap-3">
+                <div className="w-8 h-8 rounded-full bg-[#DCFCE7] text-[#16A34A] flex items-center justify-center shrink-0">
+                  <Calendar className="w-4 h-4" />
+                </div>
+                <div>
+                  <span className="text-[11px] text-[#78716C] font-semibold block">Assigned to Days</span>
+                  <span className="text-xl font-extrabold font-mono text-[#16A34A] tabular-nums">{audit.assignedDaysCount}</span>
+                </div>
               </div>
-              <div className="p-3.5 bg-[#FAF8F5] border border-[#E0DCD3] rounded-xl">
-                <span className="text-[11px] text-[#78716C] font-semibold block mb-1">Retained Ref Items</span>
-                <span className="text-xl font-bold font-mono text-[#292929] tabular-nums">{audit.retainedReferenceItemsCount}</span>
+
+              <div className="p-3.5 bg-[#FAF8F5] border border-[#E0DCD3] rounded-xl flex items-center gap-3">
+                <div className="w-8 h-8 rounded-full bg-[#FDF0EB] text-[#D66F5A] flex items-center justify-center shrink-0">
+                  <Bookmark className="w-4 h-4" />
+                </div>
+                <div>
+                  <span className="text-[11px] text-[#78716C] font-semibold block">Retained Ref Items</span>
+                  <span className="text-xl font-extrabold font-mono text-[#292929] tabular-nums">{audit.retainedReferenceItemsCount}</span>
+                </div>
               </div>
-              <div className="p-3.5 bg-[#FAF8F5] border border-[#E0DCD3] rounded-xl">
-                <span className="text-[11px] text-[#78716C] font-semibold block mb-1">Unassigned Items</span>
-                <span className="text-xl font-bold font-mono text-[#16A34A] tabular-nums">{audit.unassignedItemsCount}</span>
+
+              <div className="p-3.5 bg-[#FAF8F5] border border-[#E0DCD3] rounded-xl flex items-center gap-3">
+                <div className="w-8 h-8 rounded-full bg-[#FDF0EB] text-[#D66F5A] flex items-center justify-center shrink-0">
+                  <Link2 className="w-4 h-4" />
+                </div>
+                <div>
+                  <span className="text-[11px] text-[#78716C] font-semibold block">Unassigned Items</span>
+                  <span className="text-xl font-extrabold font-mono text-[#16A34A] tabular-nums">{audit.unassignedItemsCount}</span>
+                </div>
               </div>
-              <div className="p-3.5 bg-emerald-50 border border-emerald-200 rounded-xl">
-                <span className="text-[11px] text-emerald-800 block mb-1 font-bold">Final Coverage</span>
-                <span className="text-xl font-extrabold font-mono text-[#16A34A] tabular-nums">{audit.coveragePercentage}%</span>
+
+              <div className="p-3.5 bg-[#F4FBF6] border border-[#BBF7D0] rounded-xl flex items-center gap-3">
+                <div className="w-8 h-8 rounded-full bg-[#16A34A] text-white flex items-center justify-center shrink-0">
+                  <CheckCircle2 className="w-4 h-4" />
+                </div>
+                <div>
+                  <span className="text-[11px] text-emerald-800 block font-bold">Final Coverage</span>
+                  <span className="text-xl font-extrabold font-mono text-[#16A34A] tabular-nums">{audit.coveragePercentage}%</span>
+                </div>
               </div>
             </div>
 
             {/* Two Complete Pipelines Box from Source Page 2 */}
-            <div className="p-4 rounded-xl bg-[#FAF8F5] border border-[#E0DCD3] space-y-3 text-xs">
-              <span className="font-bold text-[#292929] uppercase tracking-wider block">
-                Two Complete Pipelines Retained from Source (Page 2):
+            <div className="p-4 sm:p-5 rounded-2xl bg-[#FAF8F5] border border-[#E0DCD3] space-y-3 text-xs">
+              <span className="font-extrabold text-[#292929] uppercase tracking-wider flex items-center gap-2">
+                <span className="w-2 h-2 rounded-full bg-[#D66F5A]" />
+                <span>Two Complete Pipelines Retained from Source (Page 2):</span>
               </span>
 
-              <div className="space-y-2">
-                <div className="p-3 rounded-lg bg-white border border-[#E0DCD3]">
-                  <span className="font-bold text-[#292929] block mb-1">(1) Document Ingestion Pipeline:</span>
-                  <p className="font-mono text-[#78716C] leading-relaxed">{RETAINED_REFERENCES.twoPipelines.ingestion}</p>
+              <div className="space-y-2.5">
+                <div className="p-3.5 rounded-xl bg-white border border-[#E0DCD3] flex items-start gap-3">
+                  <span className="w-6 h-6 rounded-full bg-gradient-to-br from-[#C85A32] to-[#E07553] text-white font-mono font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">
+                    1
+                  </span>
+                  <div>
+                    <span className="font-bold text-[#292929] block mb-1">Document Ingestion Pipeline:</span>
+                    <p className="font-mono text-[#5A5650] leading-relaxed">{RETAINED_REFERENCES.twoPipelines.ingestion}</p>
+                  </div>
                 </div>
-                <div className="p-3 rounded-lg bg-white border border-[#E0DCD3]">
-                  <span className="font-bold text-[#292929] block mb-1">(2) Question Answering Pipeline:</span>
-                  <p className="font-mono text-[#78716C] leading-relaxed">{RETAINED_REFERENCES.twoPipelines.qa}</p>
+                <div className="p-3.5 rounded-xl bg-white border border-[#E0DCD3] flex items-start gap-3">
+                  <span className="w-6 h-6 rounded-full bg-gradient-to-br from-[#C85A32] to-[#E07553] text-white font-mono font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">
+                    2
+                  </span>
+                  <div>
+                    <span className="font-bold text-[#292929] block mb-1">Question Answering Pipeline:</span>
+                    <p className="font-mono text-[#5A5650] leading-relaxed">{RETAINED_REFERENCES.twoPipelines.qa}</p>
+                  </div>
                 </div>
               </div>
 
-              <div className="p-2.5 rounded-lg bg-[#FAF8F5] border border-[#E7826D]/40 text-[#292929]">
-                <strong className="text-[#E7826D] font-bold">Critical Design Rule: </strong>
-                {RETAINED_REFERENCES.twoPipelines.criticalRule}
+              <div className="p-3.5 rounded-xl bg-rose-50/70 border border-rose-200 text-[#292929] flex items-start gap-2.5">
+                <AlertTriangle className="w-4 h-4 text-[#DC2626] shrink-0 mt-0.5" />
+                <div>
+                  <strong className="text-[#DC2626] font-bold">Critical Design Rule: </strong>
+                  {RETAINED_REFERENCES.twoPipelines.criticalRule}
+                </div>
               </div>
             </div>
           </div>

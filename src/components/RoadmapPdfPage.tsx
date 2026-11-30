@@ -22,6 +22,7 @@ import {
   HardDrive,
   RefreshCw
 } from 'lucide-react';
+import { EditorialHeroBanner } from './BrandAssets';
 
 export const RoadmapPdfPage: React.FC = () => {
   const {
@@ -220,57 +221,51 @@ export const RoadmapPdfPage: React.FC = () => {
   };
 
   return (
-    <div className="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
-      {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#E0DCD3]">
-        <div>
-          <div className="flex items-center gap-2 text-xs text-[#E7826D] font-bold mb-1">
-            <FileText className="w-4 h-4" />
-            <span>SINGLE SOURCE OF TRUTH STORAGE</span>
-          </div>
-          <h1 className="text-2xl sm:text-3xl font-bold text-[#292929] tracking-tight">
-            ROADMAP PDF REPOSITORY
-          </h1>
-          <p className="text-xs sm:text-sm text-[#78716C] mt-1">
-            Store, view, inspect, and manage your authoritative 180-Day Production RAG syllabus PDF.
-          </p>
-        </div>
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 py-5 sm:py-6 space-y-5">
+      <input
+        type="file"
+        ref={fileInputRef}
+        onChange={handleFileInputChange}
+        accept=".pdf,application/pdf"
+        className="hidden"
+      />
 
-        <div className="flex flex-wrap items-center gap-2">
-          <div>
-            <input
-              type="file"
-              ref={fileInputRef}
-              onChange={handleFileInputChange}
-              accept=".pdf,application/pdf"
-              className="hidden"
-            />
+      {/* Hero Banner matching Screenshot 13 */}
+      <EditorialHeroBanner
+        eyebrow="SINGLE SOURCE OF TRUTH STORAGE"
+        titlePrefix="ROADMAP PDF"
+        titleAccent="REPOSITORY"
+        subtitle="Store, view, inspect, and manage your authoritative 180-Day Production RAG syllabus PDF."
+        icon={<FileText className="w-6 h-6" />}
+        artwork="desk"
+        rightAction={
+          <div className="flex flex-wrap items-center gap-2">
             <button
               onClick={() => fileInputRef.current?.click()}
               disabled={isUploading}
-              className="px-4 py-2.5 rounded-xl bg-[#E7826D] hover:bg-[#D66F5A] text-white text-xs font-bold flex items-center gap-2 cursor-pointer shadow-md shadow-[#E7826D]/30 transition-all disabled:opacity-50 uppercase tracking-wider"
+              className="px-4 py-2.5 rounded-full bg-gradient-to-r from-[#C85A32] to-[#E07553] hover:opacity-95 text-white text-xs font-bold flex items-center gap-2 cursor-pointer shadow-sm transition-all disabled:opacity-50 uppercase tracking-wider whitespace-nowrap"
             >
               <Upload className="w-4 h-4" />
               <span>{isUploading ? 'Uploading PDF...' : 'Upload New Roadmap PDF'}</span>
             </button>
+            {!isOwner && (
+              <button
+                onClick={handleSyncLatest}
+                className="px-3 py-2 rounded-full bg-white hover:bg-[#FAF8F5] border border-[#E0DCD3] text-[#292929] text-xs font-semibold flex items-center gap-1.5 cursor-pointer shadow-xs"
+                title="Sync latest Roadmap PDFs from Steeven"
+              >
+                <RefreshCw className={`w-3.5 h-3.5 text-[#D66F5A] ${isSyncing ? 'animate-spin' : ''}`} />
+                <span>Sync</span>
+              </button>
+            )}
           </div>
-          {!isOwner && (
-            <button
-              onClick={handleSyncLatest}
-              className="px-3 py-1.5 rounded-xl bg-white hover:bg-[#FAF8F5] border border-[#E0DCD3] text-[#292929] text-xs font-semibold flex items-center gap-1.5 cursor-pointer shadow-sm"
-              title="Sync latest Roadmap PDFs from Steeven"
-            >
-              <RefreshCw className={`w-3.5 h-3.5 text-[#E7826D] ${isSyncing ? 'animate-spin' : ''}`} />
-              <span>Sync</span>
-            </button>
-          )}
-        </div>
-      </div>
+        }
+      />
 
       {/* Guest Notice Banner if Guest */}
       {!isOwner && (
-        <div className="p-4 rounded-xl bg-white border border-[#E0DCD3] text-xs text-[#78716C] flex items-start gap-3 shadow-sm">
-          <ShieldAlert className="w-5 h-5 text-[#E7826D] shrink-0 mt-0.5" />
+        <div className="p-4 rounded-2xl bg-white border border-[#E0DCD3] text-xs text-[#78716C] flex items-start gap-3 shadow-xs">
+          <ShieldAlert className="w-5 h-5 text-[#D66F5A] shrink-0 mt-0.5" />
           <div className="space-y-0.5">
             <span className="font-bold text-[#292929] block">Guest Temporary PDF Sandbox</span>
             <p className="leading-relaxed">
@@ -297,44 +292,42 @@ export const RoadmapPdfPage: React.FC = () => {
           </div>
           <button
             onClick={() => setUploadStatus(null)}
-            className="text-[#78716C] hover:text-[#292929] text-xs ml-4 font-semibold"
+            className="text-[#78716C] hover:text-[#292929] text-xs ml-4 font-semibold cursor-pointer"
           >
             Dismiss
           </button>
         </div>
       )}
 
-      {/* Each role uploads into its own isolated state. */}
-      {
-        <div
-          onDragOver={handleDragOver}
-          onDragLeave={handleDragLeave}
-          onDrop={handleDrop}
-          onClick={() => fileInputRef.current?.click()}
-          className={`border-2 border-dashed rounded-2xl p-8 text-center cursor-pointer transition-all ${
-            isDragging
-              ? 'border-[#E7826D] bg-[#FAF8F5] shadow-md'
-              : 'border-[#E0DCD3] bg-white hover:bg-[#FAF8F5]'
-          }`}
-        >
-          <div className="w-12 h-12 rounded-2xl bg-[#FAF8F5] border border-[#E0DCD3] text-[#E7826D] flex items-center justify-center mx-auto mb-3 shadow-sm">
-            <Upload className="w-6 h-6" />
-          </div>
-          <h3 className="text-sm font-bold text-[#292929] mb-1">
-            Drag and drop your Roadmap PDF here, or click to browse
-          </h3>
-          <p className="text-xs text-[#78716C] max-w-md mx-auto">
-            Supports PDF files up to 50MB. Guest uploads remain local to this temporary preview.
-          </p>
+      {/* Drag & Drop Upload Zone matching Screenshot 13 */}
+      <div
+        onDragOver={handleDragOver}
+        onDragLeave={handleDragLeave}
+        onDrop={handleDrop}
+        onClick={() => fileInputRef.current?.click()}
+        className={`border-2 border-dashed rounded-2xl p-7 text-center cursor-pointer transition-all ${
+          isDragging
+            ? 'border-[#C85A32] bg-[#FDF5EE] shadow-md'
+            : 'border-[#E7826D]/70 bg-[#FAF6F1] hover:bg-[#FDF5EE]'
+        }`}
+      >
+        <div className="w-11 h-11 rounded-2xl bg-white border border-[#E7CFC0] text-[#D66F5A] flex items-center justify-center mx-auto mb-3 shadow-xs">
+          <Upload className="w-5 h-5" />
         </div>
-      }
+        <h3 className="text-sm font-bold text-[#292929] mb-1">
+          Drag and drop your Roadmap PDF here, or click to browse
+        </h3>
+        <p className="text-xs text-[#78716C] max-w-md mx-auto">
+          Supports PDF files up to 50MB. Guest uploads remain local to this temporary preview.
+        </p>
+      </div>
 
       {/* Stored PDFs Repository Grid */}
-      <div className="bg-white border border-[#E0DCD3] rounded-2xl p-5 sm:p-6 shadow-sm space-y-4">
-        <div className="flex items-center justify-between border-b border-[#E0DCD3] pb-3">
+      <div className="bg-white border border-[#E0DCD3] rounded-2xl p-5 sm:p-6 shadow-xs space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E0DCD3] pb-3">
           <div className="flex items-center gap-2">
-            <HardDrive className="w-4 h-4 text-[#E7826D]" />
-            <h2 className="text-sm font-bold text-[#292929] uppercase tracking-wider">
+            <HardDrive className="w-4 h-4 text-[#D66F5A]" />
+            <h2 className="text-sm font-extrabold text-[#292929] uppercase tracking-wider">
               Stored Roadmap Documents ({state.uploadedPdfs.length})
             </h2>
           </div>
@@ -353,7 +346,7 @@ export const RoadmapPdfPage: React.FC = () => {
                 key={pdf.id}
                 className={`p-4 rounded-xl border transition-all flex flex-col md:flex-row md:items-center justify-between gap-4 ${
                   isCurrentlyPreviewed
-                    ? 'bg-[#FAF8F5] border-[#E7826D] shadow-sm'
+                    ? 'bg-[#FDF9F5] border-[#E7826D] shadow-xs'
                     : 'bg-white border-[#E0DCD3] hover:border-[#292929]/30'
                 }`}
               >
@@ -362,10 +355,9 @@ export const RoadmapPdfPage: React.FC = () => {
                   onClick={() => setPreviewPdfId(pdf.id)}
                   className="flex items-start gap-3 text-left flex-1 min-w-0 cursor-pointer"
                 >
-                  <div className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${
-                    isCurrentlyActive ? 'bg-[#E7826D]/15 text-[#E7826D] border border-[#E7826D]/30' : 'bg-[#FAF8F5] text-[#78716C] border border-[#E0DCD3]'
-                  }`}>
-                    <FileText className="w-5 h-5" />
+                  <div className="w-10 h-11 rounded-xl bg-rose-50 text-[#DC2626] border border-rose-200 flex flex-col items-center justify-center shrink-0">
+                    <FileText className="w-4 h-4" />
+                    <span className="text-[8px] font-extrabold leading-none mt-0.5">PDF</span>
                   </div>
 
                   <div className="space-y-1">

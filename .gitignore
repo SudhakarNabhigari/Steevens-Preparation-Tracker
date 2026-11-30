@@ -7,3 +7,11 @@ coverage/
 .env*
 !.env.example
 .cache/
+
+# Local AI Studio references and temporary files
+.aistudio/
+backup-before-*/
+supabase/.temp/
+
+# Large local video files
+public/assets/aistudio/*.mp4

@@ -32,6 +32,7 @@ import {
   AlertTriangle,
   Lightbulb
 } from 'lucide-react';
+import { EditorialHeroBanner } from './BrandAssets';
 
 function isSafeHttpsUrl(url?: string): boolean {
   if (!url) return false;
@@ -307,31 +308,31 @@ export const DailyAiResourcesPage: React.FC = () => {
     activeTrack === 'main' ? currentDayNumber : currentTrackDayNumber;
 
   return (
-    <div className="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 py-5 sm:py-6 space-y-5">
+      {/* Hero Banner matching Screenshot 10 */}
+      <EditorialHeroBanner
+        titlePrefix="AI Learning"
+        titleAccent="Resources"
+        subtitle="Curated daily study links, tutorials, documentation, and AI tools for your preparation."
+        icon={<span className="text-xs font-extrabold tracking-tight">AI</span>}
+        artwork="ai"
+      />
+
       {/* Header & Section F: Status */}
       <div className="bg-white border border-[#E0DCD3] rounded-2xl p-5 sm:p-6 shadow-sm space-y-4">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="space-y-1">
-            <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#E7826D]">
+            <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#D66F5A]">
               <Sparkles className="w-4 h-4" />
               <span>Daily AI Learning Resources · 10:00 AM IST Sync</span>
             </div>
-            <h1 className="text-2xl font-bold text-[#292929] tracking-tight">
-              DAILY AI LEARNING RESOURCES
-            </h1>
             <p className="text-xs text-[#78716C]">
-              Grounded daily study briefs, topic-verified YouTube tutorials, official docs, and DSA LeetCode triplets (Free Tier Gemini &amp; Resend).
+              Grounded daily study brief, topic-verified YouTube tutorials, official docs, and DSA LeetCode triplets (Free Tier Gemini &amp; Resend).
             </p>
           </div>
 
           {/* Status & Last Updated */}
-          <div className="flex flex-col items-start md:items-end gap-1.5">
-            <div className="flex items-center gap-2">
-              <span className="text-xs text-[#78716C]">Status:</span>
-              <span className={`px-3 py-1 rounded-full text-xs font-bold border ${statusBadge.cls}`}>
-                {statusBadge.label}
-              </span>
-            </div>
+          <div className="flex flex-wrap items-center gap-3">
             {currentTrackData?.updatedAt && (
               <span className="text-[11px] text-[#78716C] font-mono">
                 Last Updated:{' '}
@@ -343,6 +344,12 @@ export const DailyAiResourcesPage: React.FC = () => {
                 IST
               </span>
             )}
+            <div className="flex items-center gap-2">
+              <span className="text-xs text-[#78716C]">Status:</span>
+              <span className={`px-3 py-1 rounded-full text-xs font-bold border ${statusBadge.cls}`}>
+                {statusBadge.label}
+              </span>
+            </div>
           </div>
         </div>
 
@@ -691,9 +698,9 @@ export const DailyAiResourcesPage: React.FC = () => {
                     </span>
                   </div>
 
-                  <div className="grid grid-cols-1 gap-3">
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5">
                     {currentTrackData.youtubeTutorials.length === 0 && (
-                      <p className="rounded-xl border border-[#E0DCD3] bg-[#FAF8F5] p-4 text-sm text-[#625D56]">
+                      <p className="md:col-span-3 rounded-xl border border-[#E0DCD3] bg-[#FAF8F5] p-4 text-sm text-[#625D56]">
                         No suitable video found
                       </p>
                     )}
@@ -703,96 +710,91 @@ export const DailyAiResourcesPage: React.FC = () => {
                       return (
                         <div
                           key={yt.id}
-                          className={`border rounded-xl p-4 transition-colors ${
+                          className={`border rounded-xl p-4 transition-colors flex flex-col justify-between gap-3 ${
                             isDone
                               ? 'bg-emerald-50/40 border-emerald-200'
                               : 'bg-[#FAF8F5] border-[#E0DCD3]'
                           }`}
                         >
-                          <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+                          <div className="space-y-2.5">
                             {yt.isVerifiedVideo && isSafeHttpsUrl(yt.thumbnailUrl) && (
                               <a
                                 href={yt.url}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="shrink-0 block w-full sm:w-44 overflow-hidden rounded-lg border border-[#E0DCD3] bg-black"
+                                className="block w-full overflow-hidden rounded-lg border border-[#E0DCD3] bg-black"
                               >
                                 <img
                                   src={yt.thumbnailUrl}
                                   alt={yt.title}
                                   loading="lazy"
-                                  className="w-full h-24 object-cover"
+                                  className="w-full h-36 object-cover"
                                 />
                               </a>
                             )}
-                            <div className="space-y-1.5 flex-1">
-                              <div className="flex flex-wrap items-center gap-2">
-                                <h3 className="text-sm font-bold text-[#292929]">{yt.title}</h3>
-                                <span
-                                  className={`px-2 py-0.5 rounded-full text-[10px] font-bold border ${
-                                    yt.isVerifiedVideo
-                                      ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
-                                      : 'bg-amber-50 text-amber-800 border-amber-200'
-                                  }`}
-                                >
-                                  {yt.isVerifiedVideo ? 'Verified Video' : 'Topic Search Link'}
-                                </span>
-                              </div>
-                              <div className="text-xs text-[#78716C] flex flex-wrap items-center gap-2">
-                                <span className="font-semibold text-[#57534E]">{yt.channelName}</span>
-                                {yt.duration && (
-                                  <>
-                                    <span>·</span>
-                                    <span className="flex items-center gap-1">
-                                      <Clock className="w-3 h-3" /> {yt.duration}
-                                    </span>
-                                  </>
-                                )}
-                                {yt.language && (
-                                  <>
-                                    <span>·</span>
-                                    <span className="uppercase">{yt.language}</span>
-                                  </>
-                                )}
-                              </div>
-                              <div className="text-xs text-[#292929] bg-white border border-[#E0DCD3] rounded-lg px-3 py-2 mt-1">
-                                <span className="font-bold text-[#E7826D]">Topic Covered: </span>
-                                {yt.topicCovered}
-                              </div>
-                              <p className="text-xs text-[#57534E]">{yt.explanation}</p>
-                              <p className="text-xs text-[#57534E]">
-                                <strong className="text-[#292929]">Why Watch:</strong> {yt.whyUseful}
-                              </p>
-                            </div>
-
-                            <div className="flex sm:flex-col items-center sm:items-end gap-2 shrink-0">
-                              <a
-                                href={yt.url}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="px-3.5 py-2 rounded-lg bg-[#292929] hover:bg-[#3D3D3D] text-[#F3EFE6] text-xs font-bold flex items-center gap-1.5 whitespace-nowrap"
-                              >
-                                <span>
-                                  {yt.isVerifiedVideo ? 'Open Resource' : 'Open Search'}
-                                </span>
-                                <ExternalLink className="w-3.5 h-3.5 text-[#E7826D]" />
-                              </a>
-                              <button
-                                onClick={() => toggleDailyAiResourceCompletion(doneKey)}
-                                className={`px-3 py-1.5 rounded-lg border text-xs font-semibold flex items-center gap-1.5 cursor-pointer ${
-                                  isDone
-                                    ? 'bg-emerald-600 text-white border-emerald-600'
-                                    : 'bg-white text-[#292929] border-[#E0DCD3] hover:bg-[#FAF8F5]'
+                            <div className="flex flex-wrap items-center justify-between gap-1.5">
+                              <span
+                                className={`px-2 py-0.5 rounded-full text-[10px] font-bold border ${
+                                  yt.isVerifiedVideo
+                                    ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                                    : 'bg-amber-50 text-amber-800 border-amber-200'
                                 }`}
                               >
-                                {isDone ? (
-                                  <CheckCircle2 className="w-3.5 h-3.5" />
-                                ) : (
-                                  <Circle className="w-3.5 h-3.5" />
-                                )}
-                                <span>{isDone ? 'Completed' : 'Mark Completed'}</span>
-                              </button>
+                                {yt.isVerifiedVideo ? 'Verified Video' : 'Topic Search Link'}
+                              </span>
+                              {yt.duration && (
+                                <span className="text-[11px] font-mono text-[#78716C] flex items-center gap-1">
+                                  <Clock className="w-3 h-3" /> {yt.duration}
+                                </span>
+                              )}
                             </div>
+                            <h3 className="text-sm font-bold text-[#292929] leading-snug">{yt.title}</h3>
+                            <div className="text-xs text-[#78716C] flex flex-wrap items-center gap-1.5">
+                              <span className="font-semibold text-[#57534E]">{yt.channelName}</span>
+                              {yt.language && (
+                                <>
+                                  <span>·</span>
+                                  <span className="uppercase">{yt.language}</span>
+                                </>
+                              )}
+                            </div>
+                            <div className="text-xs text-[#292929] bg-white border border-[#E0DCD3] rounded-lg px-2.5 py-1.5">
+                              <span className="font-bold text-[#D66F5A]">Topic: </span>
+                              {yt.topicCovered}
+                            </div>
+                            <p className="text-xs text-[#57534E] leading-relaxed">{yt.explanation}</p>
+                            <p className="text-[11px] text-[#57534E]">
+                              <strong className="text-[#292929]">Why Watch:</strong> {yt.whyUseful}
+                            </p>
+                          </div>
+
+                          <div className="flex items-center justify-between gap-2 pt-2 border-t border-[#E0DCD3]">
+                            <a
+                              href={yt.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="px-3 py-1.5 rounded-lg bg-[#292929] hover:bg-[#3D3D3D] text-[#F3EFE6] text-xs font-bold flex items-center gap-1.5 whitespace-nowrap"
+                            >
+                              <span>
+                                {yt.isVerifiedVideo ? 'Open Video' : 'Open Search'}
+                              </span>
+                              <ExternalLink className="w-3 h-3 text-[#E7826D]" />
+                            </a>
+                            <button
+                              onClick={() => toggleDailyAiResourceCompletion(doneKey)}
+                              className={`px-2.5 py-1.5 rounded-lg border text-xs font-semibold flex items-center gap-1 cursor-pointer ${
+                                isDone
+                                  ? 'bg-emerald-600 text-white border-emerald-600'
+                                  : 'bg-white text-[#292929] border-[#E0DCD3] hover:bg-[#FAF8F5]'
+                              }`}
+                            >
+                              {isDone ? (
+                                <CheckCircle2 className="w-3.5 h-3.5" />
+                              ) : (
+                                <Circle className="w-3.5 h-3.5" />
+                              )}
+                              <span>{isDone ? 'Done' : 'Complete'}</span>
+                            </button>
                           </div>
                         </div>
                       );

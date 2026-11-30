@@ -171,7 +171,7 @@ const PdfPageCanvas: React.FC<PdfPageCanvasProps> = ({
       ref={setRefs}
       className="flex flex-col items-center w-full"
     >
-      <div className="bg-white rounded-lg shadow-sm border border-[#E0DCD3] overflow-hidden relative min-h-[200px] flex items-center justify-center">
+      <div className="bg-view-preserve bg-white rounded-lg shadow-sm border border-[#E0DCD3] overflow-hidden relative min-h-[200px] flex items-center justify-center">
         <canvas ref={canvasRef} className="block bg-white" />
         {isRendering && (
           <div className="absolute inset-0 bg-white/75 flex items-center justify-center">

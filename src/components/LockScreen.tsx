@@ -17,7 +17,7 @@ export const LockScreen: React.FC = () => {
   } = useApp();
 
   return (
-    <div className="min-h-[calc(100vh-4rem)] flex flex-col justify-center items-center px-4 py-12 relative overflow-hidden bg-[#F3EFE6]">
+    <div className="min-h-[calc(100vh-4rem)] flex flex-col justify-center items-center px-4 py-12 relative overflow-hidden">
       <div className="max-w-3xl w-full z-10 text-center space-y-8">
         {/* Prominent Lock Icon */}
         <div className="inline-flex items-center justify-center w-20 h-20 rounded-3xl bg-white border border-[#E0DCD3] text-[#E7826D] shadow-sm relative">

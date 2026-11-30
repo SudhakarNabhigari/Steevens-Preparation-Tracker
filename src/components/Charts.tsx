@@ -1,32 +1,45 @@
 import React, { useState } from 'react';
 import { useApp } from '../context/AppContext';
 import { ALL_180_DAYS } from '../data/syllabus';
+import {
+  Flag,
+  BarChart3,
+  Layers,
+  CalendarDays,
+  Award,
+  FileText
+} from 'lucide-react';
 
 export const OverallProgressBar: React.FC = () => {
   const { state, currentDayNumber } = useApp();
-  
+
   const completedCount = Object.values(state.completedDays).filter(Boolean).length;
   const percentage = Math.round((completedCount / 180) * 100);
 
   return (
-    <div className="bg-[#FFFFFF] border border-[#E0DCD3] rounded-xl p-4 sm:p-5 shadow-sm">
-      <div className="flex items-center justify-between mb-2">
-        <span className="text-xs font-bold uppercase tracking-wider text-[#5A5650]">
-          Overall 180-Day Preparation Journey
-        </span>
-        <span className="text-sm font-bold font-mono text-[#E7826D] tabular-nums">
+    <div className="bg-white border border-[#E0DCD3] rounded-2xl p-4 sm:p-5 shadow-sm">
+      <div className="flex items-center justify-between mb-2.5 gap-2">
+        <div className="flex items-center gap-2">
+          <Flag className="w-4 h-4 text-[#D66F5A]" />
+          <span className="text-xs font-extrabold uppercase tracking-wider text-[#292929]">
+            Overall 180-Day Preparation Journey
+          </span>
+        </div>
+        <span className="text-sm font-bold font-mono text-[#D66F5A] tabular-nums">
           {completedCount} / 180 Days ({percentage}%)
         </span>
       </div>
-      <div className="w-full h-3 bg-[#EAE5DC] rounded-full overflow-hidden p-0.5 border border-[#D5D0C7]">
+      <div className="w-full h-3 bg-[#EFEAE2] rounded-full overflow-hidden p-0.5 border border-[#DDD5C9]">
         <div
-          className="h-full bg-[#E7826D] rounded-full transition-all duration-500 ease-out"
-          style={{ width: `${Math.max(percentage > 0 ? percentage : 1, 1)}%` }}
+          className="h-full bg-gradient-to-r from-[#D66F5A] to-[#F4977E] rounded-full transition-all duration-500 ease-out"
+          style={{ width: `${completedCount > 0 ? Math.max(percentage, 2) : 0}%` }}
         />
       </div>
       <div className="flex justify-between items-center text-[11px] text-[#736E65] mt-2 font-mono">
         <span>Day 1 (23 Nov 2026)</span>
-        <span>Position: Day {state.lastActiveDayNumber || currentDayNumber}</span>
+        <span className="font-semibold text-[#292929]">
+          Position: Day {state.lastActiveDayNumber || currentDayNumber}
+        </span>
         <span>Day 180 (21 May 2027)</span>
       </div>
     </div>
@@ -38,7 +51,7 @@ export const CompletionTrajectoryChart: React.FC = () => {
   const [hoveredPoint, setHoveredPoint] = useState<{ day: number; count: number; x: number; y: number } | null>(null);
 
   const checkpoints = [1, 15, 30, 45, 60, 75, 90, 105, 120, 135, 150, 165, 180];
-  
+
   const data = checkpoints.map(day => {
     let completedUpToDay = 0;
     for (let d = 1; d <= day; d++) {
@@ -48,9 +61,9 @@ export const CompletionTrajectoryChart: React.FC = () => {
     return { day, actual: completedUpToDay, target };
   });
 
-  const width = 600;
-  const height = 180;
-  const padding = 30;
+  const width = 460;
+  const height = 165;
+  const padding = 28;
 
   const getX = (day: number) => padding + ((day - 1) / 179) * (width - 2 * padding);
   const getY = (val: number) => height - padding - (val / 180) * (height - 2 * padding);
@@ -59,19 +72,22 @@ export const CompletionTrajectoryChart: React.FC = () => {
   const actualPath = data.map((d, i) => `${i === 0 ? 'M' : 'L'} ${getX(d.day)} ${getY(d.actual)}`).join(' ');
 
   return (
-    <div className="bg-[#FFFFFF] border border-[#E0DCD3] rounded-xl p-4 sm:p-5 flex flex-col justify-between shadow-sm">
-      <div className="flex items-center justify-between mb-3">
-        <div>
-          <h3 className="text-xs font-bold uppercase tracking-wider text-[#292929]">
-            180-Day Completion Trajectory
-          </h3>
-          <p className="text-[11px] text-[#736E65]">Planned Target vs Verified Completed Days</p>
+    <div className="bg-white border border-[#E0DCD3] rounded-2xl p-4 sm:p-5 flex flex-col justify-between shadow-sm">
+      <div className="flex items-start justify-between gap-2 mb-2">
+        <div className="flex items-start gap-2">
+          <BarChart3 className="w-4 h-4 text-[#E7826D] mt-0.5 shrink-0" />
+          <div>
+            <h3 className="text-xs font-extrabold uppercase tracking-wider text-[#292929]">
+              180-Day Completion Trajectory
+            </h3>
+            <p className="text-[11px] text-[#736E65]">Planned Target vs Verified Completed Days</p>
+          </div>
         </div>
-        <div className="flex items-center gap-3 text-[11px]">
-          <span className="flex items-center gap-1.5 text-[#736E65]">
-            <span className="w-2.5 h-0.5 bg-[#A8A49C] border-dashed" /> Planned
+        <div className="flex items-center gap-2.5 text-[10px] shrink-0 pt-0.5">
+          <span className="flex items-center gap-1 text-[#736E65]">
+            <span className="w-2.5 border-t border-dashed border-[#A8A49C]" /> Planned
           </span>
-          <span className="flex items-center gap-1.5 text-[#E7826D] font-bold">
+          <span className="flex items-center gap-1 text-[#D66F5A] font-bold">
             <span className="w-2.5 h-1 bg-[#E7826D] rounded" /> Actual
           </span>
         </div>
@@ -95,10 +111,7 @@ export const CompletionTrajectoryChart: React.FC = () => {
             </g>
           ))}
 
-          {/* Planned target dashed line */}
           <path d={targetPath} fill="none" stroke="#C2BEB5" strokeWidth="1.5" strokeDasharray="3 3" />
-
-          {/* Actual line */}
           <path d={actualPath} fill="none" stroke="#E7826D" strokeWidth="2.5" />
 
           {data.map(d => (
@@ -149,44 +162,49 @@ export const StudyHoursChart: React.FC = () => {
   const maxVal = Math.max(...moduleData.map(m => Math.max(m.target, m.actual, 55)));
 
   return (
-    <div className="bg-[#FFFFFF] border border-[#E0DCD3] rounded-xl p-4 sm:p-5 flex flex-col justify-between shadow-sm">
-      <div className="flex items-center justify-between mb-3">
-        <div>
-          <h3 className="text-xs font-bold uppercase tracking-wider text-[#292929]">
-            Study Hours by Module
-          </h3>
-          <p className="text-[11px] text-[#736E65]">Target vs Actual Recorded Hours</p>
+    <div className="bg-white border border-[#E0DCD3] rounded-2xl p-4 sm:p-5 flex flex-col justify-between shadow-sm">
+      <div className="flex items-start justify-between gap-2 mb-2">
+        <div className="flex items-start gap-2">
+          <Layers className="w-4 h-4 text-[#E7826D] mt-0.5 shrink-0" />
+          <div>
+            <h3 className="text-xs font-extrabold uppercase tracking-wider text-[#292929]">
+              Study Hours by Module
+            </h3>
+            <p className="text-[11px] text-[#736E65]">Target vs Actual Recorded Hours</p>
+          </div>
         </div>
-        <div className="flex items-center gap-3 text-[11px]">
-          <span className="flex items-center gap-1.5 text-[#736E65]">
-            <span className="w-2.5 h-2.5 bg-[#EAE5DC] rounded-sm" /> Target
+        <div className="flex items-center gap-2.5 text-[10px] shrink-0 pt-0.5">
+          <span className="flex items-center gap-1 text-[#736E65]">
+            <span className="w-2.5 h-2.5 bg-[#EAE5DC] rounded-full" /> Target
           </span>
-          <span className="flex items-center gap-1.5 text-[#E7826D] font-bold">
-            <span className="w-2.5 h-2.5 bg-[#E7826D] rounded-sm" /> Logged
+          <span className="flex items-center gap-1 text-[#D66F5A] font-bold">
+            <span className="w-2.5 h-2.5 bg-[#E7826D] rounded-full" /> Logged
           </span>
         </div>
       </div>
 
-      <div className="grid grid-cols-6 sm:grid-cols-12 gap-2 pt-4 items-end h-40">
+      <div className="grid grid-cols-6 sm:grid-cols-12 gap-1.5 pt-4 items-end h-36">
         {moduleData.map(item => {
           const targetPct = (item.target / maxVal) * 100;
           const actualPct = (item.actual / maxVal) * 100;
 
           return (
-            <div key={item.module} className="flex flex-col items-center gap-1 h-full justify-end group">
-              <div className="w-full flex gap-0.5 items-end justify-center h-28 relative">
+            <div key={item.module} className="flex flex-col items-center gap-1 h-full justify-end">
+              <div className="w-full flex gap-0.5 items-end justify-center h-24 relative">
                 <div
-                  className="w-2 bg-[#EAE5DC] rounded-t"
+                  className="w-2 bg-[#E9E2D8] rounded-t-full"
                   style={{ height: `${targetPct}%` }}
                   title={`${item.title}: Target ${item.target}h`}
                 />
-                <div
-                  className="w-2 bg-[#E7826D] rounded-t transition-all"
-                  style={{ height: `${Math.max(actualPct > 0 ? 4 : 0, actualPct)}%` }}
-                  title={`${item.title}: Actual ${item.actual}h`}
-                />
+                {item.actual > 0 && (
+                  <div
+                    className="w-2 bg-[#E7826D] rounded-t-full transition-all"
+                    style={{ height: `${Math.max(6, actualPct)}%` }}
+                    title={`${item.title}: Actual ${item.actual}h`}
+                  />
+                )}
               </div>
-              <span className="text-[10px] font-mono text-[#5A5650]">{item.module}</span>
+              <span className="text-[9.5px] font-mono text-[#5A5650]">{item.module}</span>
             </div>
           );
         })}
@@ -196,21 +214,21 @@ export const StudyHoursChart: React.FC = () => {
 };
 
 export const WeeklyProgressChart: React.FC = () => {
-  const { state, getDayStatus } = useApp();
+  const { getDayStatus } = useApp();
 
   const weeks = Array.from({ length: 6 }, (_, i) => i + 1).map(wk => {
     const daysInWeek = ALL_180_DAYS.filter(d => d.weekNumber === wk);
     const completedDays = daysInWeek.filter(d => getDayStatus(d.dayNumber) === 'completed').length;
     const pct = Math.round((completedDays / 7) * 100);
-
     return { week: `W${wk}`, completedDays, pct };
   });
 
   return (
-    <div className="bg-[#FFFFFF] border border-[#E0DCD3] rounded-xl p-4 sm:p-5 shadow-sm">
-      <div className="flex items-center justify-between mb-3">
+    <div className="bg-white border border-[#E0DCD3] rounded-2xl p-4 sm:p-5 flex flex-col justify-between shadow-sm">
+      <div className="flex items-start gap-2 mb-3">
+        <CalendarDays className="w-4 h-4 text-[#E7826D] mt-0.5 shrink-0" />
         <div>
-          <h3 className="text-xs font-bold uppercase tracking-wider text-[#292929]">
+          <h3 className="text-xs font-extrabold uppercase tracking-wider text-[#292929]">
             Weekly Completion Progress
           </h3>
           <p className="text-[11px] text-[#736E65]">Verified days completed per week</p>
@@ -219,9 +237,9 @@ export const WeeklyProgressChart: React.FC = () => {
 
       <div className="space-y-2.5">
         {weeks.map(w => (
-          <div key={w.week} className="flex items-center gap-3 text-xs">
-            <span className="font-mono text-[#5A5650] w-8 font-semibold">{w.week}</span>
-            <div className="flex-1 h-2.5 bg-[#EAE5DC] rounded-full overflow-hidden border border-[#D5D0C7]">
+          <div key={w.week} className="flex items-center gap-2.5 text-xs">
+            <span className="font-mono text-[#292929] w-6 font-bold">{w.week}</span>
+            <div className="flex-1 h-2.5 bg-[#EFEAE2] rounded-full overflow-hidden border border-[#DDD5C9]">
               <div
                 className={`h-full rounded-full transition-all ${
                   w.pct === 100 ? 'bg-[#16A34A]' : w.pct > 0 ? 'bg-[#E7826D]' : 'bg-transparent'
@@ -229,7 +247,7 @@ export const WeeklyProgressChart: React.FC = () => {
                 style={{ width: `${w.pct}%` }}
               />
             </div>
-            <span className="font-mono text-[11px] text-[#5A5650] w-12 text-right tabular-nums">
+            <span className="font-mono text-[11px] text-[#5A5650] w-10 text-right tabular-nums">
               {w.completedDays}/7d
             </span>
           </div>
@@ -244,28 +262,34 @@ export const AssessmentPerformanceChart: React.FC = () => {
   const submissions = Object.values(state.assessmentSubmissions);
 
   return (
-    <div className="bg-[#FFFFFF] border border-[#E0DCD3] rounded-xl p-4 sm:p-5 flex flex-col justify-between shadow-sm">
-      <div className="flex items-center justify-between mb-3">
-        <div>
-          <h3 className="text-xs font-bold uppercase tracking-wider text-[#292929]">
-            Assessment Performance
-          </h3>
-          <p className="text-[11px] text-[#736E65]">Saturday 3-Hour Exam Results</p>
+    <div className="bg-white border border-[#E0DCD3] rounded-2xl p-4 sm:p-5 flex flex-col justify-between shadow-sm">
+      <div className="flex items-start justify-between gap-2 mb-3">
+        <div className="flex items-start gap-2">
+          <Award className="w-4 h-4 text-[#E7826D] mt-0.5 shrink-0" />
+          <div>
+            <h3 className="text-xs font-extrabold uppercase tracking-wider text-[#292929]">
+              Assessment Performance
+            </h3>
+            <p className="text-[11px] text-[#736E65]">Saturday 3-Hour Exam Results</p>
+          </div>
         </div>
-        <span className="text-xs font-mono font-bold text-[#E7826D]">
+        <span className="text-[11px] font-mono font-bold text-[#D66F5A] shrink-0">
           {submissions.length} Submitted
         </span>
       </div>
 
       {submissions.length === 0 ? (
-        <div className="h-32 flex flex-col items-center justify-center text-[#736E65] text-xs text-center border border-dashed border-[#D5D0C7] rounded-lg p-4 bg-[#FAF8F5]">
-          <p className="font-medium text-[#292929]">No preparation activity yet.</p>
-          <p className="text-[11px] text-[#9B968D] mt-1">Start your first weekly assessment on Saturday to see your scores here.</p>
+        <div className="h-32 flex flex-col items-center justify-center text-[#736E65] text-xs text-center border border-dashed border-[#D5D0C7] rounded-xl p-4 bg-[#FAF8F5]">
+          <FileText className="w-5 h-5 text-[#292929] mb-1.5 opacity-80" />
+          <p className="font-bold text-[#292929]">No preparation activity yet.</p>
+          <p className="text-[11px] text-[#78716C] mt-0.5 leading-snug">
+            Start your first weekly assessment on Saturday to see your scores here.
+          </p>
         </div>
       ) : (
-        <div className="space-y-2 pt-2">
+        <div className="space-y-2 pt-1">
           {submissions.slice(0, 5).map(sub => (
-            <div key={sub.weekNumber} className="flex items-center justify-between text-xs py-1.5 border-b border-[#EAE5DC]">
+            <div key={sub.weekNumber} className="flex items-center justify-between text-xs py-1.5 border-b border-[#EAE5DC] last:border-b-0">
               <div className="flex items-center gap-2">
                 <span className="font-mono font-bold text-[#292929]">Week {sub.weekNumber}</span>
                 <span className={`text-[10px] px-2 py-0.5 rounded font-bold uppercase ${sub.passed ? 'bg-[#DCFCE7] text-[#15803D]' : 'bg-[#FEE2E2] text-[#B91C1C]'}`}>

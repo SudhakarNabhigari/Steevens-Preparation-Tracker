@@ -22,8 +22,11 @@ import {
   ChevronUp,
   HelpCircle,
   Terminal,
-  Bookmark
+  Bookmark,
+  Layers,
+  Calendar
 } from 'lucide-react';
+import { EditorialHeroBanner, UI_ARTWORK } from './BrandAssets';
 
 const PROBLEM_TYPES: ProblemType[] = [
   'Coding Error',
@@ -273,66 +276,90 @@ export const DoubtNotebookPage: React.FC = () => {
   }, [entries, activeTab, searchQuery, selectedType, selectedTech, selectedStatus, selectedDayFilter]);
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
-      {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#E0DCD3]">
-        <div>
-          <div className="flex items-center gap-2 text-xs text-[#E7826D] font-bold mb-1">
-            <AlertTriangle className="w-4 h-4" />
-            <span>DEBUGGING & CONCEPTUAL MASTERY</span>
-          </div>
-          <h1 className="text-2xl sm:text-3xl font-bold text-[#292929] tracking-tight">
-            DOUBT & ERROR NOTEBOOK
-          </h1>
-          <p className="text-xs sm:text-sm text-[#78716C] mt-1">
-            Log coding errors, root causes, technical solutions, and unresolved questions to build deep intuition.
-          </p>
-        </div>
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 py-5 sm:py-6 space-y-5">
+      {/* Hero Banner matching Screenshot 12 */}
+      <EditorialHeroBanner
+        eyebrow="/ DEBUGGING & CONCEPTUAL MASTERY"
+        titlePrefix="Doubt & Error"
+        titleAccent="Notebook"
+        subtitle="Log coding errors, root causes, technical solutions, and unresolved questions to build deep intuition."
+        icon={<AlertTriangle className="w-6 h-6" />}
+        artwork="desk"
+      />
 
-        {/* Action Button */}
+      {/* Right-aligned CTA matching Screenshot 12 */}
+      <div className="flex justify-end">
         <button
           onClick={handleOpenAdd}
-          className="px-4 py-2.5 rounded-xl bg-[#E7826D] hover:bg-[#D66F5A] active:bg-[#C85D48] text-white text-xs font-bold flex items-center gap-2 cursor-pointer shadow-md shadow-[#E7826D]/30 transition-all uppercase tracking-wider shrink-0"
+          className="px-5 py-2.5 rounded-full bg-gradient-to-r from-[#C85A32] to-[#E07553] hover:opacity-95 text-white text-xs font-bold flex items-center gap-2 cursor-pointer shadow-sm transition-all shrink-0"
         >
           <Plus className="w-4 h-4" />
           <span>Add Doubt / Error</span>
         </button>
       </div>
 
-      {/* Real Statistics Counters Matrix (Strictly real data from database) */}
+      {/* 4 Pastel Icon KPI Cards matching Screenshot 12 */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-        <div className="p-4 bg-white border border-[#E0DCD3] rounded-2xl shadow-sm">
-          <span className="text-xs text-[#78716C] font-semibold block mb-1">Total Entries</span>
-          <span className="text-2xl font-bold font-mono text-[#292929] tabular-nums">{totalCount}</span>
-          <span className="text-[10px] text-[#A8A29E] block mt-0.5">Recorded technical issues</span>
+        <div className="p-4 bg-white border border-[#E0DCD3] rounded-2xl shadow-xs flex items-center gap-3.5">
+          <div className="w-10 h-10 rounded-full bg-[#FDF0EB] text-[#D66F5A] flex items-center justify-center shrink-0">
+            <Layers className="w-5 h-5" />
+          </div>
+          <div>
+            <span className="text-xs text-[#78716C] font-semibold block">Total Entries</span>
+            <span className="text-2xl font-extrabold font-mono text-[#292929] tabular-nums block leading-tight">
+              {totalCount}
+            </span>
+            <span className="text-[10px] text-[#A8A29E] block">Recorded technical issues</span>
+          </div>
         </div>
 
-        <div className="p-4 bg-white border border-[#E0DCD3] rounded-2xl shadow-sm">
-          <span className="text-xs text-[#78716C] font-semibold block mb-1">Unresolved</span>
-          <span className="text-2xl font-bold font-mono text-[#DC2626] tabular-nums">{unresolvedCount}</span>
-          <span className="text-[10px] text-[#A8A29E] block mt-0.5">Awaiting solution</span>
+        <div className="p-4 bg-[#FFF5F5] border border-[#FECACA] rounded-2xl shadow-xs flex items-center gap-3.5">
+          <div className="w-10 h-10 rounded-full bg-[#DC2626] text-white flex items-center justify-center shrink-0">
+            <HelpCircle className="w-5 h-5" />
+          </div>
+          <div>
+            <span className="text-xs text-[#991B1B] font-semibold block">Unresolved</span>
+            <span className="text-2xl font-extrabold font-mono text-[#292929] tabular-nums block leading-tight">
+              {unresolvedCount}
+            </span>
+            <span className="text-[10px] text-[#B91C1C]/75 block">Awaiting solution</span>
+          </div>
         </div>
 
-        <div className="p-4 bg-white border border-[#E0DCD3] rounded-2xl shadow-sm">
-          <span className="text-xs text-[#78716C] font-semibold block mb-1">Solved</span>
-          <span className="text-2xl font-bold font-mono text-[#16A34A] tabular-nums">{solvedCount}</span>
-          <span className="text-[10px] text-[#A8A29E] block mt-0.5">Resolved with solution</span>
+        <div className="p-4 bg-[#F4FBF6] border border-[#BBF7D0] rounded-2xl shadow-xs flex items-center gap-3.5">
+          <div className="w-10 h-10 rounded-full bg-[#16A34A] text-white flex items-center justify-center shrink-0">
+            <CheckCircle2 className="w-5 h-5" />
+          </div>
+          <div>
+            <span className="text-xs text-[#15803D] font-semibold block">Solved</span>
+            <span className="text-2xl font-extrabold font-mono text-[#292929] tabular-nums block leading-tight">
+              {solvedCount}
+            </span>
+            <span className="text-[10px] text-[#4E7A5B] block">Resolved with solution</span>
+          </div>
         </div>
 
-        <div className="p-4 bg-white border border-[#E0DCD3] rounded-2xl shadow-sm">
-          <span className="text-xs text-[#78716C] font-semibold block mb-1">Pending Revision</span>
-          <span className="text-2xl font-bold font-mono text-[#E7826D] tabular-nums">{pendingRevisionCount}</span>
-          <span className="text-[10px] text-[#A8A29E] block mt-0.5">Marked for Saturday review</span>
+        <div className="p-4 bg-[#FFFDF5] border border-[#FDE68A] rounded-2xl shadow-xs flex items-center gap-3.5">
+          <div className="w-10 h-10 rounded-full bg-[#F59E0B] text-white flex items-center justify-center shrink-0">
+            <Calendar className="w-5 h-5" />
+          </div>
+          <div>
+            <span className="text-xs text-[#92400E] font-semibold block">Pending Revision</span>
+            <span className="text-2xl font-extrabold font-mono text-[#292929] tabular-nums block leading-tight">
+              {pendingRevisionCount}
+            </span>
+            <span className="text-[10px] text-[#B45309]/75 block">Marked for Saturday review</span>
+          </div>
         </div>
       </div>
 
-      {/* Primary Section Tabs: All Entries vs "Problems to Revisit" vs "Solved" */}
-      <div className="flex flex-wrap items-center gap-2 p-1.5 bg-white border border-[#E0DCD3] rounded-xl text-xs shadow-sm">
+      {/* Primary Section Tabs matching Screenshot 12 */}
+      <div className="inline-flex flex-wrap items-center gap-1.5 p-1.5 bg-white border border-[#E0DCD3] rounded-full text-xs shadow-xs">
         <button
           onClick={() => setActiveTab('all')}
-          className={`px-4 py-2 rounded-lg font-bold transition-colors cursor-pointer ${
+          className={`px-4 py-2 rounded-full font-bold transition-colors cursor-pointer ${
             activeTab === 'all'
-              ? 'bg-[#292929] text-white shadow-sm'
+              ? 'bg-[#292929] text-white shadow-xs'
               : 'text-[#78716C] hover:text-[#292929]'
           }`}
         >
@@ -341,38 +368,39 @@ export const DoubtNotebookPage: React.FC = () => {
 
         <button
           onClick={() => setActiveTab('revisit')}
-          className={`px-4 py-2 rounded-lg font-bold flex items-center gap-1.5 transition-colors cursor-pointer ${
+          className={`px-4 py-2 rounded-full font-bold flex items-center gap-1.5 transition-colors cursor-pointer ${
             activeTab === 'revisit'
-              ? 'bg-[#E7826D] text-white shadow-sm'
-              : 'text-[#E7826D] hover:bg-[#FAF8F5]'
+              ? 'bg-[#D66F5A] text-white shadow-xs'
+              : 'text-[#D66F5A] hover:bg-[#FAF8F5]'
           }`}
         >
-          <Bookmark className="w-3.5 h-3.5" />
+          <RotateCcw className="w-3.5 h-3.5" />
           <span>Problems to Revisit ({unresolvedCount + pendingRevisionCount})</span>
         </button>
 
         <button
           onClick={() => setActiveTab('solved')}
-          className={`px-4 py-2 rounded-lg font-bold transition-colors cursor-pointer ${
+          className={`px-4 py-2 rounded-full font-bold flex items-center gap-1.5 transition-colors cursor-pointer ${
             activeTab === 'solved'
-              ? 'bg-[#292929] text-white shadow-sm'
-              : 'text-[#78716C] hover:text-[#292929]'
+              ? 'bg-[#292929] text-white shadow-xs'
+              : 'text-[#292929] hover:bg-[#FAF8F5]'
           }`}
         >
-          Solved Archive ({solvedCount})
+          <CheckCircle2 className="w-3.5 h-3.5 text-[#16A34A]" />
+          <span>Solved Archive ({solvedCount})</span>
         </button>
       </div>
 
       {/* Filter and Search Bar */}
-      <div className="bg-white border border-[#E0DCD3] rounded-2xl p-4 sm:p-5 space-y-3 shadow-sm">
+      <div className="bg-white border border-[#E0DCD3] rounded-2xl p-4 sm:p-5 space-y-3 shadow-xs">
         <div className="relative">
-          <Search className="w-4 h-4 text-[#A8A29E] absolute left-3 top-1/2 -translate-y-1/2" />
+          <Search className="w-4 h-4 text-[#A8A29E] absolute left-3.5 top-1/2 -translate-y-1/2" />
           <input
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search errors by message, root cause, code, or tags..."
-            className="w-full pl-9 pr-4 py-2 bg-[#FAF8F5] border border-[#E0DCD3] rounded-xl text-xs sm:text-sm text-[#292929] placeholder:text-[#A8A29E] focus:outline-none focus:border-[#E7826D] focus:bg-white transition-colors"
+            className="w-full pl-10 pr-4 py-2.5 bg-[#FAF8F5] border border-[#E0DCD3] rounded-full text-xs sm:text-sm text-[#292929] placeholder:text-[#A8A29E] focus:outline-none focus:border-[#E7826D] focus:bg-white transition-colors"
           />
         </div>
 
@@ -381,7 +409,7 @@ export const DoubtNotebookPage: React.FC = () => {
           <select
             value={selectedType}
             onChange={(e) => setSelectedType(e.target.value)}
-            className="px-3 py-1.5 bg-[#FAF8F5] border border-[#E0DCD3] rounded-xl text-xs text-[#292929] focus:outline-none focus:border-[#E7826D] cursor-pointer"
+            className="px-3.5 py-1.5 bg-[#FAF8F5] border border-[#E0DCD3] rounded-full text-xs font-medium text-[#292929] focus:outline-none focus:border-[#E7826D] cursor-pointer"
           >
             <option value="all">All Problem Types</option>
             {PROBLEM_TYPES.map(t => (
@@ -394,7 +422,7 @@ export const DoubtNotebookPage: React.FC = () => {
             <select
               value={selectedTech}
               onChange={(e) => setSelectedTech(e.target.value)}
-              className="px-3 py-1.5 bg-[#FAF8F5] border border-[#E0DCD3] rounded-xl text-xs text-[#292929] focus:outline-none focus:border-[#E7826D] cursor-pointer"
+              className="px-3.5 py-1.5 bg-[#FAF8F5] border border-[#E0DCD3] rounded-full text-xs font-medium text-[#292929] focus:outline-none focus:border-[#E7826D] cursor-pointer"
             >
               <option value="all">All Technologies</option>
               {allTechs.map(tech => (
@@ -407,7 +435,7 @@ export const DoubtNotebookPage: React.FC = () => {
           <select
             value={selectedStatus}
             onChange={(e) => setSelectedStatus(e.target.value)}
-            className="px-3 py-1.5 bg-[#FAF8F5] border border-[#E0DCD3] rounded-xl text-xs text-[#292929] focus:outline-none focus:border-[#E7826D] cursor-pointer"
+            className="px-3.5 py-1.5 bg-[#FAF8F5] border border-[#E0DCD3] rounded-full text-xs font-medium text-[#292929] focus:outline-none focus:border-[#E7826D] cursor-pointer"
           >
             <option value="all">All Statuses</option>
             <option value="unresolved">Unresolved (Red)</option>
@@ -419,7 +447,7 @@ export const DoubtNotebookPage: React.FC = () => {
           <select
             value={selectedDayFilter}
             onChange={(e) => setSelectedDayFilter(e.target.value)}
-            className="px-3 py-1.5 bg-[#FAF8F5] border border-[#E0DCD3] rounded-xl text-xs text-[#292929] focus:outline-none focus:border-[#E7826D] cursor-pointer"
+            className="px-3.5 py-1.5 bg-[#FAF8F5] border border-[#E0DCD3] rounded-full text-xs font-medium text-[#292929] focus:outline-none focus:border-[#E7826D] cursor-pointer"
           >
             <option value="all">All Days</option>
             {Array.from({ length: 180 }, (_, i) => i + 1).map(d => (
@@ -436,7 +464,7 @@ export const DoubtNotebookPage: React.FC = () => {
                 setSelectedStatus('all');
                 setSelectedDayFilter('all');
               }}
-              className="text-[#E7826D] hover:underline text-xs font-semibold ml-auto"
+              className="text-[#D66F5A] hover:underline text-xs font-semibold ml-auto cursor-pointer"
             >
               Reset Filters
             </button>
@@ -446,19 +474,23 @@ export const DoubtNotebookPage: React.FC = () => {
 
       {/* Entries List */}
       {entries.length === 0 ? (
-        <div className="bg-white border border-[#E0DCD3] rounded-2xl p-12 text-center space-y-4 shadow-sm">
-          <div className="w-16 h-16 rounded-2xl bg-[#FAF8F5] border border-[#E0DCD3] text-[#E7826D] flex items-center justify-center mx-auto shadow-sm">
-            <AlertTriangle className="w-8 h-8" />
+        <div className="bg-white border border-[#E0DCD3] rounded-2xl p-10 sm:p-12 text-center space-y-4 shadow-xs">
+          <div className="w-52 h-32 mx-auto rounded-2xl overflow-hidden border border-[#E5D8CA] bg-[#FDF9F5] shadow-xs">
+            <img
+              src={UI_ARTWORK.heroStudyDesk}
+              alt=""
+              className="w-full h-full object-cover"
+            />
           </div>
-          <div className="space-y-1">
-            <h3 className="text-lg font-bold text-[#292929]">No Errors or Doubts Logged Yet</h3>
-            <p className="text-xs text-[#78716C] max-w-md mx-auto">
+          <div className="space-y-1.5">
+            <h3 className="text-lg font-extrabold text-[#292929]">No Errors or Doubts Logged Yet</h3>
+            <p className="text-xs text-[#78716C] max-w-md mx-auto leading-relaxed">
               When encountering a tricky bug, CUDA memory issue, BM25 indexing error, or conceptual uncertainty, log it here to track its root cause and solution.
             </p>
           </div>
           <button
             onClick={handleOpenAdd}
-            className="px-5 py-2.5 rounded-xl bg-[#E7826D] hover:bg-[#D66F5A] text-white text-xs font-bold uppercase tracking-wider cursor-pointer shadow-md shadow-[#E7826D]/30 inline-flex items-center gap-2"
+            className="px-6 py-2.5 rounded-full bg-gradient-to-r from-[#C85A32] to-[#E07553] hover:opacity-95 text-white text-xs font-bold cursor-pointer shadow-sm inline-flex items-center gap-2"
           >
             <Plus className="w-4 h-4" />
             <span>Log Your First Doubt / Error</span>
