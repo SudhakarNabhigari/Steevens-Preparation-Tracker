@@ -7,11 +7,7 @@ coverage/
 .env*
 !.env.example
 .cache/
-
-# Local AI Studio references and temporary files
 .aistudio/
-backup-before-*/
-supabase/.temp/
-
-# Large local video files
-public/assets/aistudio/*.mp4
+Preparation-Tracker.zip
+Steevens-Preparation-Tracker/
+Steevens-Preparation-Tracker-duplicate-backup/
